@@ -612,17 +612,23 @@ header strong img {
 }
 .landing main { max-width: 1680px; margin-inline: auto; }
 .landing .hero {
-  border-top: 1px solid #525651;
-  padding-top: clamp(20px, 3vw, 48px);
-  align-items: start;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 6fr);
+  gap: clamp(24px, 3.2vw, 54px);
+  align-items: center;
+  margin: 0 0 24px;
 }
+.landing .hero > div:first-child { padding: 0; }
 .landing .hero h1 {
-  font-size: clamp(45px, 5.2vw, 94px);
-  letter-spacing: -.075em;
-  line-height: .96;
+  font-size: clamp(38px, 4vw, 68px);
+  letter-spacing: -.06em;
+  line-height: 1;
+  max-width: 12ch;
+  margin-block: 16px;
 }
-.landing .hero p { color: #c9c7bc; }
-.landing .proof { border-block: 1px solid #525651; }
+.landing .hero p { color: #b8c5d5; }
+.landing .hero .bar { flex-wrap: wrap; gap: 12px 18px; }
+.landing .hero .theatre { height: clamp(330px, 45vh, 500px); border-radius: 10px; }
+.landing .proof { padding-block: 16px; }
 .landing .case {
   border-radius: 0;
   background: transparent;
@@ -630,14 +636,10 @@ header strong img {
   border-top: 1px solid #525651;
 }
 .landing .case:hover { background: #232521; }
-@media (prefers-color-scheme: light) {
-  .landing .hero > div:first-child {
-    background: #f3efe3;
-    color: #171917;
-    padding: clamp(18px, 2.4vw, 38px);
-  }
-  .landing .hero > div:first-child p { color: #41443d; }
-  .landing .hero > div:first-child :is(a, em, .eyebrow) { color: #9c2d1f; }
+@media (max-width: 950px) {
+  .landing .hero { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .landing .hero h1 { max-width: 18ch; }
+  .landing .hero .theatre { height: clamp(260px, 46vh, 370px); }
 }
 @media (prefers-reduced-motion: reduce) {
   .landing *, .landing *::before, .landing *::after {
