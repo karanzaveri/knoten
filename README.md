@@ -1,110 +1,49 @@
-[![Knoten — German last-mile intelligence by Karan Zaveri](docs/cover.svg)](https://karanzaveri.github.io/knoten/)
+[![Knoten — German last-mile intelligence by Karan Zaveri, overlaid on Berlin street and hub routes](docs/cover.svg)](https://karanzaveri.github.io/knoten/)
 
-# Decisions for a last-mile network
+# What should Berlin change before the next delivery peak?
 
-Knoten connects street-level dispatch, hub planning and order-level profitability in one Berlin operations workbench.
+Knoten is my workbench for deciding where to put couriers, when to batch orders, and whether a second hub or a voucher pays for itself. I built it around Berlin’s street network, with a five-city warehouse for forecasting and commercial analysis.
 
-[Open the interactive site](https://karanzaveri.github.io/knoten/) · [Dispatch simulation](https://karanzaveri.github.io/knoten/#dispatch) · [Research laboratory](https://karanzaveri.github.io/knoten/#research) · [Six case studies](docs/research.md)
+**[Open Knoten ↗](https://karanzaveri.github.io/knoten/)** · [Replay a shift](https://karanzaveri.github.io/knoten/#dispatch) · [Research lab](https://karanzaveri.github.io/knoten/#research) · [Case studies](docs/research.md)
 
-![Berlin courier simulation](docs/landing.png)
+## 01 / Put five dispatch policies on the same streets
 
-**Should couriers batch two orders?** I replayed 30 matched shifts with five dispatch rules. Batching improved mean contribution by €369.43 per shift versus nearest-first. It still lost €548.22 per shift. Cost matching achieved the highest on-time rate. I would test the two policies against each other on a fresh sample before rollout.
+[![Knoten dispatch view showing courier movement and policy results](docs/dispatch.png)](https://karanzaveri.github.io/knoten/#dispatch)
 
-The public edition runs precomputed comparisons in the browser. The full local edition supports live warehouse analysis and additional solver settings. [Simulation rules](dispatch/README.md) · [Population reconciliation](population/README.md) · [Evidence agent](analyst/README.md)
+Over 30 matched shifts, batching improved mean contribution by **€369 per shift** against nearest-courier dispatch. The paired 95% interval was **€355 to €384**. The batch policy still lost **€548 per shift**, and cost-optimized assignment had the highest on-time rate. The next comparison is batching versus cost-based assignment, with contribution and on-time delivery tracked together. [Simulation methods](dispatch/README.md)
 
-I built Knoten to connect delivery operations, customer economics and expansion decisions. It is an independent portfolio project. Berlin roads, population, weather and Eurostat indicators come from public sources. Commercial records and event streams are synthetic. Financial results are scenario estimates.
+## 02 / Follow the decisions
 
-![Knoten dispatch dashboard](docs/home.png)
+| Question | What the analysis found | Open the workbench |
+| :--- | :--- | :--- |
+| **Where should the second hub go?** | In the central Berlin study, adding Schöneberg raised modeled 20-minute bicycle coverage from **37.86% to 55.05%**. The network needed **€8.28** per order to break even. | [Hub optimizer](https://karanzaveri.github.io/knoten/#hub) |
+| **Should we expand the €3 voucher?** | The randomized simulation lifted repeat purchase **4.35 pp** and reduced contribution **€0.92** per eligible customer over 28 days. | [Experiment write-up](docs/case.md) |
+| **How much capacity should we add?** | In a Berlin Core peak scenario, a revised shift mix raised modeled on-time delivery from **57.7% to 84.5%**. The 10th-percentile outcome lost **€1,136** against the usual schedule. | [Staffing and uncertainty](docs/twin.md) |
+| **Can we beat last week’s demand forecast?** | Rolling holdouts measured **15.15% WAPE** versus **19.19%** for the previous-week baseline. The nominal 90% interval covered **91.71%**. | [Forecast workbench](https://karanzaveri.github.io/knoten/#forecast) |
+| **What drove the late-order spike?** | Berlin Core had the largest concentration of deterioration in the incident replay. Inspect the executed evidence before changing capacity or fees. | [Evidence explorer](https://karanzaveri.github.io/knoten/#assistant) |
 
-## Where should Berlin open its next hub?
+## 03 / Trace the result back to its source
 
-With Mitte fixed, **Schöneberg** is the lowest modeled cost choice among seven additional sites. The share of represented residents within a 20-minute bicycle trip increases from **37.86% to 55.05%**. The second site improves projected contribution by €1,152.91 a day, but leaves a €269.31 daily deficit at €8 contribution per order before network cost. I would test demand and secure at least €8.28 per order before signing a lease.
+[![Knoten lineage from Berlin roads, resident blocks and order events through DuckDB, routing and statistical models to the local API and public snapshot](docs/architecture.svg)](https://karanzaveri.github.io/knoten/#architecture)
 
-![Berlin two-site plan](docs/hub.png)
+- **7,685,754 orders and 500,000 customers** across Berlin, Hamburg, Munich, Frankfurt and Cologne. [Generation and backtests](docs/twin.md)
+- **18,548 retained street links** in the central Berlin routing graph. [Network and attribution](network/README.md)
+- **5,819** reproduced for the published OR-Library p-median optimum. The experiment validates the solver on an independent test instance. [Benchmark methods](docs/research.md)
+- **3,896,900 residents** in the citywide block layer. The earlier central hub study used **1,945,847** residents and keeps that denominator. [Population reconciliation](population/README.md)
+- **12 supported questions and six abstentions** passed the offline evidence agent’s authored evaluation. [Queries and evaluation](analyst/README.md)
 
-## Start the platform
+Berlin Detailnetz streets, official resident records, DWD weather and Eurostat indicators provide the public inputs. Customer, courier and commercial scenarios are generated for reproducible comparisons. Financial results describe the modeled decisions. The public edition serves exported outputs and an interactive replay. [Source register](market/README.md) · [API and deployment](docs/platform.md)
 
-Use Python 3.11 in the repository root. Run `python run.py` for the lightweight build or `python run.py --full` for 7.69 million orders. Open [Knoten](http://127.0.0.1:8530). Once built, launch directly with the project environment's `python platform_server.py`. Use `python run.py --workbench` for Streamlit.
+## Run Knoten locally
 
-Select **Guided demo** to choose a role-specific path. For the expansion case, open Hub optimizer, keep Mitte selected, compare one and two sites, then change the travel mode and close the central corridor.
+Use Python 3.11 from the repository root.
 
-[Road model](network/README.md) · [Market sources](market/README.md) · [Decision labs](labs/README.md) · [API, verification and deployment](docs/platform.md)
-
-## Operations case study
-
-**Should Berlin raise delivery fees after a dispatch incident?** At 22:00 UTC, the full replay shows a 22.6 percentage-point rise in late or cancelled outcomes across five cities. The largest concentration is Berlin Core. The joint optimizer suggests a more profitable fee schedule, but projected repeat purchase falls 7.2 points. Restore dispatch capacity first and test pricing separately.
-
-![Evening operations replay](docs/tower.png)
-
-**Try it in 60 seconds.** Run `python run.py --full` for the published numbers or `python run.py` for the lightweight demo. In Control Tower, rewind to 17:00 and start playback. Open Incident Review and switch from driver to zone. Compare the staffing-only and joint plans in Policy Optimizer. In Causal Lab, toggle interference to see why an individual holdout can mislead.
-
-[Decision model, API, benchmark and deployment](docs/control.md) · [Digital twin methods](docs/twin.md)
-
-## Last-mile digital twin | Five German cities
-
-**Should Berlin pay for more couriers on a high-demand day?** For Berlin Core on 30 November 2026, the full simulation projects that adding 19 four-hour shifts and changing their timing would raise on-time delivery from 57.7% to 84.5%. The plan costs €1,368 more and improves expected daily contribution by €2,482. Expected contribution remains negative at −€173. Pilot the shift mix before scaling. The downside scenario loses €1,136 against the usual schedule at the 10th percentile.
-
-![Berlin capacity planning](docs/planner.png)
-
-The full run generated **7,685,754 orders for 500,000 customers** across Berlin, Hamburg, Munich, Frankfurt and Cologne. The model achieved 15.15% WAPE against 19.19% for the previous-week baseline. All network activity is simulated.
-
-![Forecast and held-out demand](docs/forecast.png)
-
-Run **`python run.py --full`** for the measured case or **`python run.py`** for a smaller population. The full dataset takes precedence in the dashboard when both exist. Select the dataset in the sidebar. Run `python check_twin.py` inside the project environment to reconcile the partitions and validate capacity behavior.
-
-[Model card, benchmark and deployment](docs/twin.md)
-
-```mermaid
-flowchart LR
-  A[Demand, disruptions and weather] --> B[Zone hours]
-  B --> C[Monthly order Parquet]
-  C --> D[Buyer cohorts]
-  B --> E[Rolling forecasts]
-  E --> F[Queue simulation]
-  F --> G[Shift search and holdout]
-  G --> H[Streamlit]
-  D --> H
-  I[Randomized promotion trials] --> H
+```bash
+python run.py
 ```
 
-## Berlin commercial case
+Open [the local workbench](http://127.0.0.1:8530). Use `python run.py --full` for the five-city dataset or `python run.py --workbench` for the Streamlit workbench.
 
-**Should Berlin expand a €3 voucher?** In a simulated randomized trial, customers placed 0.103 more orders each while 28-day contribution fell by **€0.92 per eligible customer**. Stop this offer and test a minimum basket threshold.
+[Hosted regression run](https://github.com/karanzaveri/knoten/actions/runs/51788506409) · [Metric definitions](docs/metrics.md) · [Decision memo and German summary](docs/case.md)
 
-| 28-day outcome | Control · 4,033 | Offer · 3,967 | Difference |
-| --- | ---: | ---: | ---: |
-| Contribution per eligible customer | €4.71 | €3.79 | −€0.92 |
-| Orders per eligible customer | 0.739 | 0.842 | +0.103 |
-| Two or more orders | 16.14% | 20.49% | +4.35 pp |
-
-All customer, courier, ticket and transaction records are synthetic. The trial is a separate simulation. The operations replay uses real Berlin boundaries, DWD precipitation and simulated delays.
-
-## Run locally
-
-From the repository root with Python 3.11 run **`python run.py`**. First run installs dependencies into .venv. Use `python run.py --installed` for offline replay. To build without starting Streamlit add `--build`. Use the project environment to run `python verify.py` after building.
-
-## Explore the decision
-
-1. **Executive Overview → Voucher Experiment Lab**. Inspect the confidence interval and change the eligible rollout size. At 10,000 customers the point estimate implies €9,204 less contribution over 28 days.
-2. **Berlin Operations Map → Margin Explorer**. Switch between late delivery and margin on four service areas. Reconcile €2,056.50 booked contribution across 417 orders. Recovering half of €117 in repeated subsidies would add €58.50 if behavior held constant.
-3. **Customer Retention → AI Support Intelligence → Data Reliability**. Inspect censored cohorts, review synthetic ticket errors and trace four rejected webhooks.
-
-```mermaid
-flowchart LR
-  A[Order replay + DWD] --> B[DuckDB raw]
-  C[Randomized simulation] --> B
-  D[DE/EN classifier] --> B
-  B --> E[dbt validation]
-  E --> F[Quarantine]
-  E --> G[Operations and cohorts]
-  E --> H[28-day ITT]
-  I[Berlin WFS intersections] --> J[Streamlit]
-  G --> J
-  F --> J
-  H --> J
-  G --> K[Weekly brief]
-```
-
-[Decision memo and German summary](docs/case.md) · [Data contracts](docs/metrics.md) · [Implementation, provenance and deployment](docs/status.md) · [Berlin hiring research](docs/strategy.md)
-
-Local DuckDB is the verified path. Full snapshots simplify replay and audit. The operations mart updates changed rows incrementally while still scanning the current snapshot. Hosted CI and cloud deployment require external execution.
+Built by [Karan Zaveri](https://github.com/karanzaveri).

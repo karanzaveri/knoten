@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="600" viewBox="0 0 1000 600" role="img" aria-labelledby="title description">
+  <title id="title">Knoten system architecture</title>
+  <desc id="description">Street and population records feed the graph. Generated orders and public context feed Parquet and dbt marts. Models and evidence queries feed the Python API. An exported snapshot powers the GitHub Pages edition.</desc>
+  <rect width="1000" height="600" rx="8" fill="#171917"/>
+  <g font-family="Arial,sans-serif" fill="#f3efe3">
+    <text x="40" y="58" font-size="32" font-weight="700">From street network to operating decision</text>
+    <g font-family="monospace" font-size="14" fill="#ff977f">
+      <text x="40" y="133">01 / INPUTS</text><text x="40" y="228">02 / DATA MODELS</text>
+      <text x="40" y="323">03 / DECISIONS</text><text x="40" y="428">04 / DELIVERY</text>
+    </g>
+    <g fill="#222620" stroke="#525651">
+      <rect x="225" y="106" width="322" height="66" rx="4"/><rect x="580" y="106" width="380" height="66" rx="4"/>
+      <rect x="225" y="201" width="322" height="66" rx="4"/><rect x="580" y="201" width="380" height="66" rx="4"/>
+      <rect x="225" y="296" width="322" height="72" rx="4"/><rect x="580" y="296" width="380" height="72" rx="4"/>
+      <rect x="225" y="406" width="735" height="63" rx="4"/>
+      <rect x="225" y="504" width="322" height="64" rx="4"/><rect x="580" y="504" width="380" height="64" rx="4"/>
+    </g>
+    <g font-size="19" font-weight="700">
+      <text x="243" y="133">Berlin roads &amp; population</text><text x="598" y="133">Order events &amp; public context</text>
+      <text x="243" y="228">Routable street graph</text><text x="598" y="228">Parquet, DuckDB &amp; dbt</text>
+      <text x="243" y="323">Dispatch &amp; hub optimization</text><text x="598" y="323">Forecasts, experiments &amp; evidence</text>
+      <text x="243" y="433">Python API</text>
+      <text x="243" y="531">Local workbench</text><text x="598" y="531">Public GitHub Pages edition</text>
+    </g>
+    <g fill="#c7c9be" font-size="15">
+      <text x="243" y="155">Detailnetz and resident blocks</text><text x="598" y="155">Generated activity, DWD and Eurostat</text>
+      <text x="243" y="250">Cached paths and weighted demand points</text><text x="598" y="250">Monthly partitions and validated marts</text>
+      <text x="243" y="347">Courier replay and facility allocation</text><text x="598" y="347">Rolling backtests, causal labs and SQL</text>
+      <text x="243" y="455">Read-only endpoints and prepared model results</text>
+      <text x="243" y="553">Live queries and additional settings</text><text x="598" y="553">Exported snapshots and interactive replay</text>
+    </g>
+    <g fill="none" stroke="#ff907a" stroke-width="2">
+      <path d="M385 172v29m-5-7 5 7 5-7M385 267v29m-5-7 5 7 5-7M385 368v38m-5-7 5 7 5-7M385 469v35m-5-7 5 7 5-7"/>
+      <path d="M770 172v29m-5-7 5 7 5-7M770 267v29m-5-7 5 7 5-7M770 368v38m-5-7 5 7 5-7M770 469v35m-5-7 5 7 5-7"/>
+    </g>
+  </g>
+</svg>
