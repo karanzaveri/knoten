@@ -600,3 +600,48 @@ a.case{text-decoration:none;transition:border-color .15s}
 .landing main{padding-block:3vw;padding-inline:4vw}
 .landing .grid{grid-template-columns:repeat(3,1fr)}
 @media(max-width:950px){.hero,.landing .grid{grid-template-columns:1fr}.proof{grid-template-columns:repeat(2,1fr)}.hero h1 br{display:none}.hero h1 br:after{content:" "}.hero p{max-width:65ch}.hero .bar{margin-bottom:20px}.theatre{height:370px}}
+/* Knoten uses the palette of a printed transit map. */
+:root {
+  --accent: #ff907a;
+}
+header strong img {
+  width: 25px;
+  height: 25px;
+  margin-right: 7px;
+  vertical-align: middle;
+}
+.landing main { max-width: 1680px; margin-inline: auto; }
+.landing .hero {
+  border-top: 1px solid #525651;
+  padding-top: clamp(20px, 3vw, 48px);
+  align-items: start;
+}
+.landing .hero h1 {
+  font-size: clamp(45px, 5.2vw, 94px);
+  letter-spacing: -.075em;
+  line-height: .96;
+}
+.landing .hero p { color: #c9c7bc; }
+.landing .proof { border-block: 1px solid #525651; }
+.landing .case {
+  border-radius: 0;
+  background: transparent;
+  border: 0;
+  border-top: 1px solid #525651;
+}
+.landing .case:hover { background: #232521; }
+@media (prefers-color-scheme: light) {
+  .landing .hero > div:first-child {
+    background: #f3efe3;
+    color: #171917;
+    padding: clamp(18px, 2.4vw, 38px);
+  }
+  .landing .hero > div:first-child p { color: #41443d; }
+  .landing .hero > div:first-child :is(a, em, .eyebrow) { color: #9c2d1f; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .landing *, .landing *::before, .landing *::after {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+  }
+}

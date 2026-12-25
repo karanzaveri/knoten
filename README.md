@@ -1,4 +1,8 @@
-# Knoten | German Last-Mile Intelligence
+[![Knoten — German last-mile intelligence by Karan Zaveri](docs/cover.svg)](https://karanzaveri.github.io/knoten/)
+
+# Decisions for a last-mile network
+
+Knoten connects street-level dispatch, hub planning and order-level profitability in one Berlin operations workbench.
 
 [Open the interactive site](https://karanzaveri.github.io/knoten/) · [Dispatch simulation](https://karanzaveri.github.io/knoten/#dispatch) · [Research laboratory](https://karanzaveri.github.io/knoten/#research) · [Six case studies](docs/research.md)
 
