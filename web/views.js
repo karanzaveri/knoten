@@ -140,7 +140,9 @@ async function render() {
   W.classList.add("busy");
   try {
     let output, data;
-    if(["start","dispatch","research"].includes(page)){
+    if (page === "career") {
+      output = careerView();
+    } else if(["start","dispatch","research"].includes(page)){
       output=await researchView(page)
     }else if (["home", "live", "incident", "quality"].includes(page)) {
       let d = await get("/api/ops?city=" + city + "&minute=" + minute);
