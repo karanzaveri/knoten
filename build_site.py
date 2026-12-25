@@ -1,5 +1,7 @@
 """Package a deterministic, read-only public edition with no server dependencies."""
 import gzip
+import hashlib
+import re
 import shutil
 import json
 from pathlib import Path
@@ -32,4 +34,15 @@ change("views.js",("[0, 5, 10, 15, 20, 30, 40, 50]","[0, 20, 50]"),
        ("Math.min(1439, minute + 5)","Math.min(1425, minute + 15)"),("minute < 1439","minute < 1425"))
 change("app.js",('max="1439"','max="1425" step="15"'))
 change("map.js",("[10, 15, 20, 25, 30, 40]","[20]"),('["bike", "car"]','["bike"]'),("[0, 10, 20, 30, 50]","[0]"))
+# Version executable assets after applying the public-edition changes.
+index = target / "index.html"
+def version_asset(match):
+    url = match.group(1)
+    digest = hashlib.sha256((target / url[2:]).read_bytes()).hexdigest()[:12]
+    return f'"{url}?v={digest}"'
+
+index.write_text(
+    re.sub(r'"(\./[a-zA-Z0-9._-]+\.(?:js|css))"', version_asset, index.read_text(encoding="utf-8")),
+    encoding="utf-8",
+)
 print("Static assets",len(list(target.iterdir())))
