@@ -12,22 +12,28 @@ return `<div class="theatre"><canvas id="street" aria-label="Animated Berlin str
 function toggleFilm(){running=!running;$('pause').textContent=running?'Pause':'Play'}
 function runAnimation(){
  const canvas=$('street'),ctx=canvas.getContext('2d'),base=document.createElement('canvas'),bg=base.getContext('2d')
- let last=performance.now(),w,h,tracks,project
+ const theme = matchMedia("(prefers-color-scheme: light)")
+ let last=performance.now(),w,h,tracks,project,light,palette
  function resize(){
   w=canvas.clientWidth;h=canvas.clientHeight
+  light = theme.matches
+  const style = getComputedStyle(canvas)
+  palette = Object.fromEntries(["bg","roads","label","hub","pickup","batch","drop"].map(
+   key => [key, style.getPropertyValue("--map-" + key).trim()]
+  ))
   const ratio=Math.min(devicePixelRatio,2),scale=Math.min(w/.239,h/.185)
   canvas.width=base.width=w*ratio;canvas.height=base.height=h*ratio
   ctx.scale(ratio,ratio);bg.scale(ratio,ratio)
   project=([x,y])=>[w/2+(x-13.408)*scale,h/2-(y-52.513)*scale*1.64]
-  bg.fillStyle='#081424';bg.fillRect(0,0,w,h)
+  bg.fillStyle=palette.bg;bg.fillRect(0,0,w,h)
   bg.beginPath()
   for(let road of staticMap.roads)road.forEach((point,i)=>i?bg.lineTo(...project(point)):bg.moveTo(...project(point)))
-  bg.strokeStyle='#253b50';bg.lineWidth=.85;bg.stroke()
+  bg.strokeStyle=palette.roads;bg.lineWidth=.85;bg.stroke()
   bg.font='600 11px Inter'
   for(let hub of staticMap.hubs){
    let [x,y]=project([hub.lon,hub.lat])
-   bg.fillStyle='#ffbc63';bg.fillRect(x-4,y-4,8,8)
-   bg.fillStyle='#c2d0db';bg.fillText(hub.name,x+7,y-7)
+   bg.fillStyle=palette.hub;bg.fillRect(x-4,y-4,8,8)
+   bg.fillStyle=palette.label;bg.fillText(hub.name,x+7,y-7)
   }
   tracks=simulation.runs[selected].trips.map(t=>{
    const points=t.path.map(project),lengths=[0]
@@ -41,7 +47,7 @@ function runAnimation(){
   if(now-last<33)return
   if(running)cursor=(cursor+Math.min(100,now-last)*.003)%180
   last=now
-  if(w!==canvas.clientWidth||h!==canvas.clientHeight)resize()
+  if(w!==canvas.clientWidth||h!==canvas.clientHeight||light!==theme.matches)resize()
   ctx.drawImage(base,0,0,w,h)
   const moving=tracks.filter(t=>cursor>=t.start&&cursor<t.end)
   for(const t of moving){
@@ -50,7 +56,7 @@ function runAnimation(){
     if(i<1)continue
     let a=t.points[i-1],b=t.points[i],fraction=(distance-t.lengths[i-1])/(t.lengths[i]-t.lengths[i-1])
     let x=a[0]+fraction*(b[0]-a[0]),y=a[1]+fraction*(b[1]-a[1])
-    const c=t.leg==='pickup'?'#69aaff':t.orders>1?'#c6a0ff':'#46e1bd'
+    const c=t.leg==='pickup'?palette.pickup:t.orders>1?palette.batch:palette.drop
     ctx.beginPath();ctx.moveTo(x,y)
     for(let n=i;n<t.points.length;n++)ctx.lineTo(...t.points[n])
     ctx.lineWidth=2;ctx.strokeStyle=c;ctx.stroke()

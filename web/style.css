@@ -31,7 +31,7 @@ header,
 nav {
   position: fixed;
   z-index: 5;
-  background: #0e1623;
+  background: var(--shell);
   display: flex;
   align-items: center;
 }
@@ -55,7 +55,7 @@ header strong svg {
   height: 29px;
 }
 .tagline {
-  border-left: 1px solid #354053;
+  border-left: 1px solid var(--line);
   padding-left: 16px;
   color: var(--muted);
 }
@@ -92,7 +92,7 @@ nav:not(.open) a {
 }
 nav a.active,
 nav a:hover {
-  background: #173739;
+  background: var(--selected);
   color: var(--accent);
 }
 nav a:nth-child(4),
@@ -119,8 +119,8 @@ select,
 input {
   font: inherit;
   color: inherit;
-  background: #162132;
-  border: 1px solid #304056;
+  background: var(--control);
+  border: 1px solid var(--control-line);
   border-radius: 7px;
   min-height: 34px;
   padding: 6px 11px;
@@ -141,7 +141,7 @@ select:hover {
 }
 button.primary {
   background: var(--accent);
-  color: #082728;
+  color: var(--primary-ink);
   font-weight: 650;
 }
 button.flat,
@@ -218,7 +218,7 @@ small {
 .pill {
   color: var(--accent);
   font-size: 11px;
-  background: #133333;
+  background: var(--badge);
   border-radius: 20px;
   padding: 4px 10px;
 }
@@ -310,8 +310,8 @@ dialog {
   position: absolute;
   left: 14px;
   bottom: 14px;
-  background: #101b2aef;
-  border: 1px solid #33425a;
+  background: var(--overlay);
+  border: 1px solid var(--line);
   border-radius: 6px;
   padding: 8px 11px;
   font-size: 11px;
@@ -326,7 +326,7 @@ dialog {
   position: absolute;
   bottom: 3px;
   right: 8px;
-  color: #b1c4da;
+  color: var(--muted);
   font-size: 10px;
 }
 .dot {
@@ -354,7 +354,7 @@ dialog {
   border-radius: 0;
 }
 .event:hover {
-  background: #1b2b40;
+  background: var(--table-hover);
 }
 .event .ico {
   width: 32px;
@@ -416,16 +416,16 @@ th {
 th {
   position: sticky;
   top: 0;
-  background: #192537;
-  color: #becde4;
+  background: var(--table-head);
+  color: var(--table-ink);
   font-size: 12px;
 }
 tr:hover {
-  background: #172539;
+  background: var(--stripe);
 }
 .note {
   border-left: 3px solid var(--accent);
-  background: #10252d;
+  background: var(--note);
   padding: 15px 19px;
   margin: 15px 0;
   border-radius: 4px;
@@ -474,9 +474,9 @@ label {
 }
 #guide:not(:empty) {
   margin-bottom: 15px;
-  border: 1px solid #245357;
+  border: 1px solid var(--guide-line);
   padding: 12px;
-  background: #11272f;
+  background: var(--guide);
   border-radius: 10px;
 }
 code {
@@ -584,14 +584,14 @@ button:disabled {
 .hero .bar{margin-top:24px;gap:18px}
 .hero button{min-height:44px;padding:10px 18px}
 .hero small{display:block;margin-top:8px}
-.theatre{height:clamp(380px,52vh,670px);border:1px solid #304257;border-radius:16px;position:relative;overflow:hidden;background:#081424}
+.theatre{height:clamp(380px,52vh,670px);border:1px solid var(--line);border-radius:16px;position:relative;overflow:hidden;background:var(--map-bg)}
 .theatre canvas{width:100%;height:100%;position:absolute}
-.film-bar,.film-label{position:absolute;background:#0d192bef;border:1px solid #2e435c;padding:8px 12px;border-radius:9px;display:flex;align-items:center;gap:10px;left:15px}
+.film-bar,.film-label{position:absolute;background:var(--film-panel);border:1px solid var(--film-line);padding:8px 12px;border-radius:9px;display:flex;align-items:center;gap:10px;left:15px}
 .film-bar{bottom:15px;right:15px}
 .film-bar input{flex:1;max-width:none;min-width:40px}
 .film-label{top:15px;font-size:12px}
 .proof{display:grid;grid-template-columns:repeat(4,1fr);margin:0 0 38px;border-block:1px solid var(--line);padding:24px 0;gap:20px}
-.proof div{display:grid;color:#aabed2}
+.proof div{display:grid;color:var(--muted)}
 .proof b{font-size:clamp(24px,2.4vw,36px);color:var(--text);letter-spacing:-.04em}
 a.case{text-decoration:none;transition:border-color .15s}
 .case:hover{border-color:var(--accent)}
@@ -625,7 +625,7 @@ header strong img {
   max-width: 12ch;
   margin-block: 16px;
 }
-.landing .hero p { color: #b8c5d5; }
+.landing .hero p { color: var(--muted); }
 .landing .hero .bar { flex-wrap: wrap; gap: 12px 18px; }
 .landing .hero .theatre { height: clamp(330px, 45vh, 500px); border-radius: 10px; }
 .landing .proof { padding-block: 16px; }
@@ -633,9 +633,9 @@ header strong img {
   border-radius: 0;
   background: transparent;
   border: 0;
-  border-top: 1px solid #525651;
+  border-top: 1px solid var(--line);
 }
-.landing .case:hover { background: #232521; }
+.landing .case:hover { background: var(--surface-hover); }
 @media (max-width: 950px) {
   .landing .hero { grid-template-columns: minmax(0, 1fr); gap: 12px; }
   .landing .hero h1 { max-width: 18ch; }
@@ -651,8 +651,73 @@ header strong img {
 .career > h1 { font-size: clamp(36px, 5vw, 66px); line-height: 1.02; letter-spacing: -.05em; }
 .career .bar { flex-wrap: wrap; margin-block: 24px; }
 .career button[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); }
-.career article { border-top: 1px solid #525651; padding: 22px 0; }
+.career article { border-top: 1px solid var(--line); padding: 22px 0; }
 .career details { margin: 12px 0; }
 .career summary { cursor: pointer; }
 .career fieldset { border: 0; padding: 0; margin: 0; }
 .career .career-choice { display: block; padding: 8px 0; }
+
+:root {
+  --shell: #0e1623;
+  --control: #162132;
+  --control-line: #304056;
+  --selected: #173739;
+  --badge: #133333;
+  --primary-ink: #082728;
+  --map-bg: #081424;
+  --map-roads: #253b50;
+  --map-label: #c2d0db;
+  --map-hub: #ffbc63;
+  --map-pickup: #69aaff;
+  --map-batch: #c6a0ff;
+  --map-drop: #46e1bd;
+  --film-panel: #0d192bef;
+  --film-line: #2e435c;
+  --overlay: #101b2aef;
+  --surface-hover: #232521;
+  --table-hover: #1b2b40;
+  --table-head: #192537;
+  --table-ink: #becde4;
+  --stripe: #172539;
+  --note: #10252d;
+  --guide: #11272f;
+  --guide-line: #245357;
+}
+@media (prefers-color-scheme: light) {
+  :root {
+    color-scheme: light;
+    --base: #f5f2ea;
+    --panel: #fffdf7;
+    --line: #c9cfc8;
+    --text: #192824;
+    --muted: #4a605b;
+    --accent: #9c3224;
+    --amber: #805516;
+    --blue: #205f9d;
+    --pink: #9b304b;
+    --shell: #fffdf7;
+    --control: #fffdf7;
+    --control-line: #b5bfc7;
+    --selected: #f9e3da;
+    --badge: #f9e3da;
+    --primary-ink: #ffffff;
+    --map-bg: #ecece4;
+    --map-roads: #b8bdb4;
+    --map-label: #374942;
+    --map-hub: #9a511b;
+    --map-pickup: #205f9d;
+    --map-batch: #7040a6;
+    --map-drop: #087657;
+    --film-panel: #fffdf7f5;
+    --film-line: #b7c1bc;
+    --overlay: #fffdf7f5;
+    --surface-hover: #f2ece1;
+    --table-hover: #f2ece1;
+    --table-head: #ebe7de;
+    --table-ink: #344550;
+    --stripe: #f7f4ed;
+    --note: #f0eee3;
+    --guide: #f0eee3;
+    --guide-line: #b5bcae;
+  }
+}
