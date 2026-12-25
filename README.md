@@ -6,8 +6,6 @@ Knoten is my workbench for deciding where to put couriers, when to batch orders,
 
 **[Open Knoten ↗](https://karanzaveri.github.io/knoten/)** · [Replay a shift](https://karanzaveri.github.io/knoten/#dispatch) · [Research lab](https://karanzaveri.github.io/knoten/#research) · [Case studies](docs/research.md)
 
-[Employer demos, learning centre and interview exercises](https://karanzaveri.github.io/knoten/#career) · [Career materials](docs/career.md)
-
 ## 01 / Put five dispatch policies on the same streets
 
 [![Knoten dispatch view showing courier movement and policy results](docs/dispatch.png)](https://karanzaveri.github.io/knoten/#dispatch)

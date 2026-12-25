@@ -19,7 +19,6 @@ const $ = (id) => document.getElementById(id),
     assistant: ["Analytics assistant", "messages-square"],
     quality: ["Observability", "activity"],
     catalog: ["Source catalogue", "database"],
-    career: ["Interview lab", "graduation-cap"],
     architecture: ["Architecture", "workflow"],
   };
 const icon = (n) => `<i data-lucide="${n}"></i>`,
