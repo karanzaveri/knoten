@@ -15,7 +15,8 @@ jobs:
       - run: python ingestion/stitch.py
       - run: python ingestion/trial.py
       - run: python ai_enrichment/classify.py
-      - run: dbt build --project-dir dbt_project --profiles-dir dbt_project --vars '{fixture_assertions: true}'
+      - run: |
+          dbt build --project-dir dbt_project --profiles-dir dbt_project --vars '{fixture_assertions: true}'
       - run: python app_or_bi/weekly_brief.py > data/weekly_brief.md
       - run: python twin.py
       - run: python commercial.py
