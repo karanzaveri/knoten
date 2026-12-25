@@ -1,0 +1,15 @@
+version: 2
+sources:
+  - name: raw
+    schema: raw
+    tables:
+      - name: zones
+      - name: order_events
+      - name: clickstream
+      - name: courier_routes
+      - name: weather
+      - name: traffic
+      - name: tickets
+      - name: ticket_labels
+      - name: assignment
+      - name: trial_sales

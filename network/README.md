@@ -1,0 +1,21 @@
+# Which hub should follow Mitte?
+
+Keeping Mitte open and selecting one additional site to minimize network cost points to **Schöneberg**. Estimated coverage within 20 minutes increases from 37.86% to 55.05%. At 973 expected orders per day, network margin improves from −€1,422 to −€269. I would seek evidence of at least €8.28 contribution per order before network cost or renegotiate occupancy costs before committing to a lease.
+
+With both sites freely selectable, the two-site median plan instead picks Moabit and Friedrichshain. Weighted road distance is 4.50 km versus 3.76 straight-line km. Mean time falls to 18.88 minutes versus 20.50 for the heuristic that ranks hubs individually by total weighted time then assigns nearest. At €8 per order before network costs the scenario yields €235/day and €40/day if demand falls 20%. The two cases have different constraints.
+
+## Reproduction and data
+
+Run python ingestion/geo.py, python network/build.py, python network/engine.py and python -m network.test_network from the repository root in the project environment. The build reuses data/detail.json and data/density.json when present. The bundled map and compressed matrix support offline execution. The source URLs, capture timestamps, SHA-256 digests and raw record counts are stored in map.json under metadata. Refreshing live WFS layers can change results.
+
+- [Berlin Detailnetz](https://daten.berlin.de/datensaetze/detailnetz-berlin-wfs-4f2045ef), Senatsverwaltung für Mobilität, Verkehr, Klimaschutz und Umwelt Berlin, [DL-DE-Zero 2.0](https://www.govdata.de/dl-de/zero-2-0). Snapshot 25 December 2026. 22,077 street features intersect the wider bounding box. Keep 18,548 street, bridge and tunnel records. Key fields are endpoint IDs, segment length in metres, road class and direction.
+- [Amt für Statistik Berlin-Brandenburg / Einwohnerdichte 2024 (Umweltatlas)](https://daten.berlin.de/datensaetze/einwohnerdichte-2024-umweltatlas-wfs-c085adc5), [CC BY 3.0 DE](https://creativecommons.org/licenses/by/3.0/de/). 2024 resident and age counts by block, retrieved 25 December 2026. Transform 7,482 intersecting features by selecting populated block centroids within longitude 13.30–13.53 and latitude 52.46–52.57. Aggregate to 69 grid representatives spanning 1,945,847 residents. The age 18–64 count is descriptive. All residents receive the same scenario weight.
+- [ALKIS districts](https://www.geoportal.de/info/ced31d7d-353d-373a-b9a9-2251b9498bc0), DL-DE-Zero 2.0. Amt für Statistik Berlin-Brandenburg 2026 / Postleitzahlen, CC BY 3.0 DE. Polygon containment at snapped nodes assigns district and postal code. All 69 points matched. Labels refer to representatives. The grid can straddle boundaries.
+
+## Model card
+
+Snap each population-weighted point and candidate to the nearest node of the largest strongly connected road component. SciPy sparse Dijkstra caches outbound routes for eight sites, two vehicles and two disruption states. Traffic direction R follows source geometry and G reverses it for the car model. Bike mode assumes two-way access. Both are approximations without complete turn, access or infrastructure restrictions. The closure removes links crossing latitude 52.51 between longitudes 13.38 and 13.42. Speed is 17 or 24 km/h plus three minutes handling, with a multiplier on travel only. Catchments are discrete sets of reachable demand points.
+
+The binary integer program opens exactly k sites and assigns each representative to one open site. Each site has assumed daily capacity 1,000 orders. At 0.0005 orders per resident daily this cap is slack. The coverage objective minimizes weighted demand outside the threshold. The median objective minimizes weighted time. The cost objective includes €330–470 fixed site costs/day, €0.25 per minute, €0.14/km and €4 per missed threshold. Scenarios use hypothetical sites, assumed costs and demand, and public-data-derived population weights. An opening requires separate validation of merchant density, real estate, willingness to pay, operating permits, capacity, and time reliability.
+
+Local median, coverage and cost solves initially took 0.03–0.13 s after loading the graph cache. Runtime varies by machine and settings. The test verifies spatial endpoints, referential coverage, feasibility, cost comparisons and monotonicity under slower speeds and closures.

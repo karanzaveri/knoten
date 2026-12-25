@@ -1,0 +1,26 @@
+[
+  {
+    "name": "Berlin Detailnetz",
+    "url": "https://gdi.berlin.de/services/wfs/detailnetz?service=WFS&version=2.0.0&request=GetFeature&typeNames=detailnetz:c_strassenabschnitte&outputFormat=application/json&srsName=EPSG:4326&bbox=13.28,52.44,13.55,52.60,EPSG:4326",
+    "publisher": "SenMVKU Berlin",
+    "license": "DL-DE-Zero 2.0",
+    "coverage": "Central Berlin",
+    "grain": "Road segment",
+    "notes": "18,548 retained links. Travel speeds and access are model inputs.",
+    "version": "3ae5eaa68e763113",
+    "retrieved": "2026-12-25",
+    "classification": "Observed public data"
+  },
+  {
+    "name": "Einwohnerdichte 2024 (Umweltatlas)",
+    "url": "https://gdi.berlin.de/services/wfs/ua_einwohnerdichte_2024?service=WFS&version=2.0.0&request=GetFeature&typeNames=ua_einwohnerdichte_2024:ua_einwohnerdichte_2024&outputFormat=application/json&srsName=EPSG:4326&bbox=13.30,52.46,13.53,52.57,EPSG:4326",
+    "publisher": "Amt f\u00fcr Statistik Berlin-Brandenburg",
+    "license": "CC BY 3.0 DE",
+    "coverage": "Central Berlin",
+    "grain": "Block polygon",
+    "notes": "Population-weighted representatives cover part of Berlin.",
+    "version": "3def3376d09e5370",
+    "retrieved": "2026-12-25",
+    "classification": "Observed public data"
+  }
+]

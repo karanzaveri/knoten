@@ -1,0 +1,44 @@
+name: synthetic replay
+on: [push, pull_request, workflow_dispatch]
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    env:
+      PYTHONUTF8: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+      - run: python -m pip install -r requirements.txt
+      - run: python ingestion/stitch.py
+      - run: python ingestion/trial.py
+      - run: python ai_enrichment/classify.py
+      - run: dbt build --project-dir dbt_project --profiles-dir dbt_project --vars '{fixture_assertions: true}'
+      - run: python app_or_bi/weekly_brief.py > data/weekly_brief.md
+      - run: python twin.py
+      - run: python commercial.py
+      - run: python forecast.py
+      - run: python verify.py
+      - run: python check_twin.py
+      - run: python test_control.py
+      - run: python -m network.test_network
+      - run: python -m labs.check
+      - run: python test_platform.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: weekly-brief
+          path: data/weekly_brief.md
+  package:
+    needs: replay
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t tower:demo .
+      - run: docker save tower:demo | gzip > tower.tar.gz
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tower-image
+          path: tower.tar.gz

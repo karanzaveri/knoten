@@ -1,0 +1,23 @@
+{
+  "reference_date": "2024-12-31",
+  "registered_residents": 3897145,
+  "city_blocks": 26426,
+  "city_block_population": 3896900,
+  "register_residual": 245,
+  "bbox_blocks": 7482,
+  "bbox_population": 2039384,
+  "outside_bbox": 1857516,
+  "removed_by_centroid": 93537,
+  "study_population": 1945847,
+  "demand_points": 69,
+  "aggregation_loss": 0,
+  "study_pct_register": 49.93,
+  "source_url": "https://gdi.berlin.de/services/wfs/ua_einwohnerdichte_2024?service=WFS&version=2.0.0&request=GetFeature&typeNames=ua_einwohnerdichte_2024:ua_einwohnerdichte_2024&outputFormat=application/json&srsName=EPSG:4326",
+  "study_url": "https://gdi.berlin.de/services/wfs/ua_einwohnerdichte_2024?service=WFS&version=2.0.0&request=GetFeature&typeNames=ua_einwohnerdichte_2024:ua_einwohnerdichte_2024&outputFormat=application/json&srsName=EPSG:4326&bbox=13.30,52.46,13.53,52.57,EPSG:4326",
+  "register_url": "https://download.statistik-berlin-brandenburg.de/767e1e451c46feaf/b113bc178e46/SB_A01-05-00_2024h02_BE.pdf#page=6",
+  "methodology_url": "https://www.berlin.de/umweltatlas/_assets/nutzung/einwohnerdichte/2024/de-texte/k606_2024.pdf#page=3",
+  "retrieved": "2026-12-25",
+  "publisher": "Amt für Statistik Berlin-Brandenburg / Einwohnerdichte 2024 (Umweltatlas)",
+  "license": "CC BY 3.0 DE",
+  "classification": "Derived from observed public data"
+}

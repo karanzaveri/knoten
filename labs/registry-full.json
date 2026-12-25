@@ -1,0 +1,78 @@
+{
+  "algorithm": "HistGradientBoostingRegressor",
+  "sklearn": "1.7.2",
+  "parameters": {
+    "categorical_features": "from_dtype",
+    "early_stopping": false,
+    "interaction_cst": null,
+    "l2_regularization": 0.0,
+    "learning_rate": 0.1,
+    "loss": "poisson",
+    "max_bins": 255,
+    "max_depth": null,
+    "max_features": 1.0,
+    "max_iter": 90,
+    "max_leaf_nodes": 31,
+    "min_samples_leaf": 20,
+    "monotonic_cst": null,
+    "n_iter_no_change": 10,
+    "quantile": null,
+    "random_state": 71,
+    "scoring": "loss",
+    "tol": 1e-07,
+    "validation_fraction": 0.1,
+    "verbose": 0,
+    "warm_start": false
+  },
+  "folds": [
+    {
+      "origin": "2026-11-10 00:00:00",
+      "training_before": "2026-11-03 00:00:00",
+      "training_rows": 161760,
+      "test_rows": 1680,
+      "importance_extra_mae": {
+        "zone": 0.7229,
+        "hour": 1.726,
+        "weekday": 0.006,
+        "month": 0.0,
+        "seasonal": -0.227,
+        "mean4": 28.6595
+      },
+      "mae": 7.071760526811932,
+      "coverage": 0.9535714285714286
+    },
+    {
+      "origin": "2026-11-17 00:00:00",
+      "training_before": "2026-11-10 00:00:00",
+      "training_rows": 163440,
+      "test_rows": 1680,
+      "importance_extra_mae": {
+        "zone": 0.736,
+        "hour": 1.6886,
+        "weekday": -0.4526,
+        "month": 0.0,
+        "seasonal": -0.1929,
+        "mean4": 26.7381
+      },
+      "mae": 9.01081458991285,
+      "coverage": 0.8672619047619048
+    },
+    {
+      "origin": "2026-11-24 00:00:00",
+      "training_before": "2026-11-17 00:00:00",
+      "training_rows": 165120,
+      "test_rows": 1680,
+      "importance_extra_mae": {
+        "zone": 1.6468,
+        "hour": 2.906,
+        "weekday": -0.4743,
+        "month": 0.0,
+        "seasonal": 0.2397,
+        "mean4": 30.274
+      },
+      "mae": 7.383764064688081,
+      "coverage": 0.9303571428571429
+    }
+  ],
+  "digest": "c46e47adcdba9894e5eefa5c532f08fdc79c26e27bc0c32497aa032b0eab1370"
+}

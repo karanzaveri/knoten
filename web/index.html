@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="data:," />
+    <title>Knoten · Last-mile intelligence</title>
+    <link rel="stylesheet" href="/style.css" />
+    <script defer src="/lucide.min.js"></script>
+    <script defer src="/app.js"></script>
+  </head>
+  <body>
+    <header>
+      <button id="menu" aria-label="Toggle navigation">
+        <i data-lucide="menu"></i></button
+      ><strong><i data-lucide="waypoints"></i>Knoten</strong
+      ><span class="tagline">Last-mile intelligence</span>
+      <div class="grow"></div>
+      <button id="tour"><i data-lucide="compass"></i>Guided demo</button
+      ><select id="city" aria-label="Market">
+        <option>Berlin</option>
+        <option>Hamburg</option>
+        <option>Munich</option>
+        <option>Frankfurt</option>
+        <option>Cologne</option></select
+      ><button id="about" aria-label="About the project">
+        <i data-lucide="circle-help"></i>
+      </button>
+    </header>
+    <nav id="nav" aria-label="Workspace"></nav>
+    <main>
+      <div id="guide"></div>
+      <section id="workspace" aria-live="polite">Loading the network…</section>
+    </main>
+    <dialog id="dialog">
+      <form method="dialog"><button aria-label="Close dialog">✕</button></form>
+      <div id="detail"></div>
+    </dialog>
+    <script defer src="/map.js"></script>
+    <script defer src="/views.js"></script>
+  </body>
+</html>

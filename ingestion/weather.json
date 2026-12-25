@@ -1,0 +1,6 @@
+{
+  "source": "https://opendata.dwd.de/climate_environment/CDC/observations_germany/climate/hourly/precipitation/recent/stundenwerte_RR_00433_akt.zip",
+  "sha256": "36ef1a09d0ad4b5343c6bfb229774763367da856d702ba951bf2869127c71912",
+  "cached": "2026-12-25T11:59:01.501850+00:00",
+  "hours": 1002
+}

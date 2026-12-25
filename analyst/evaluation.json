@@ -1,0 +1,68 @@
+{
+  "passed": 12,
+  "abstentions": 6,
+  "median_ms": 54.67,
+  "external_inference_eur": 0,
+  "observations": [
+    {
+      "language": "en",
+      "topic": "margin",
+      "latency_ms": 1926.61
+    },
+    {
+      "language": "en",
+      "topic": "delivery",
+      "latency_ms": 56.17
+    },
+    {
+      "language": "en",
+      "topic": "voucher",
+      "latency_ms": 59.3
+    },
+    {
+      "language": "en",
+      "topic": "recovery",
+      "latency_ms": 39.2
+    },
+    {
+      "language": "en",
+      "topic": "weather",
+      "latency_ms": 49.85
+    },
+    {
+      "language": "en",
+      "topic": "hub",
+      "latency_ms": 2254.97
+    },
+    {
+      "language": "de",
+      "topic": "margin",
+      "latency_ms": 56.56
+    },
+    {
+      "language": "de",
+      "topic": "delivery",
+      "latency_ms": 61.89
+    },
+    {
+      "language": "de",
+      "topic": "voucher",
+      "latency_ms": 53.17
+    },
+    {
+      "language": "de",
+      "topic": "recovery",
+      "latency_ms": 44.55
+    },
+    {
+      "language": "de",
+      "topic": "weather",
+      "latency_ms": 47.91
+    },
+    {
+      "language": "de",
+      "topic": "hub",
+      "latency_ms": 0.05
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+berlin_margin:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: "{{ env_var('BERLIN_DB_PATH', '../data/berlin.duckdb') }}"
+      schema: analytics
+      threads: 2
+    cloud:
+      type: bigquery
+      method: oauth
+      project: "{{ env_var('GCP_PROJECT', 'replace-project') }}"
+      dataset: berlin_demo
+      location: EU
+      threads: 2
+      maximum_bytes_billed: 1000000000

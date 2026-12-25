@@ -1,0 +1,10 @@
+{
+  "D_ms": 16.837,
+  "FW_ms": 2.636,
+  "solver_ms": 322.64,
+  "nodes": 100,
+  "sites": 5,
+  "greedy": 5891,
+  "exact": 5819,
+  "published": 5819
+}

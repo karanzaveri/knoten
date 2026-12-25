@@ -1,0 +1,12 @@
+name: berlin_margin
+version: '1.0.0'
+config-version: 2
+profile: berlin_margin
+model-paths: [models]
+test-paths: [tests]
+models:
+  berlin_margin:
+    staging:
+      +materialized: view
+    marts:
+      +materialized: table

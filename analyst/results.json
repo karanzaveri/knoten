@@ -1,0 +1,255 @@
+[
+  {
+    "id": "margin",
+    "question": "Where did Berlin's margin go?",
+    "answer": "€9,073.00 revenue leaves €2,056.50 contribution. The largest deduction is variable cost at €4,170.00.",
+    "kind": "Descriptive · synthetic Berlin replay",
+    "sql": "select sum(revenue_eur) revenue, sum(variable_cost_eur) as \"variable\",\n          sum(courier_cost_eur) courier, sum(voucher_burn_eur) voucher,\n          sum(refund_eur) refunds, sum(sla_breach_cost) sla,\n          sum(contribution_margin_eur) margin\n        from analytics.operations limit 1",
+    "rows": [
+      {
+        "cost": "variable",
+        "eur": 4170.0
+      },
+      {
+        "cost": "courier",
+        "eur": 2085.0
+      },
+      {
+        "cost": "voucher",
+        "eur": 417.0
+      },
+      {
+        "cost": "sla",
+        "eur": 266.5
+      },
+      {
+        "cost": "refunds",
+        "eur": 78.0
+      }
+    ],
+    "evidence": "analytics.operations · six-week Berlin replay",
+    "link": "#commercial",
+    "steps": [
+      "Read the order ledger",
+      "Rank deductions",
+      "Reconcile the bridge to booked contribution"
+    ],
+    "chart": {
+      "label": "cost",
+      "value": "eur"
+    },
+    "ms": 1659.33,
+    "abstain": false
+  },
+  {
+    "id": "delivery",
+    "question": "Which district incurred the most SLA costs?",
+    "answer": "Mitte accounted for 43.6% of SLA charges (€116.25). Check its 66.0 late orders first.",
+    "kind": "Descriptive · synthetic Berlin replay",
+    "sql": "select bezirk, count(*) orders, sum(late) late_orders,\n          sum(sla_breach_cost) cost_eur, round(avg(sla_breach_cost),2) per_order\n        from analytics.operations group by 1 order by cost_eur desc, bezirk limit 12",
+    "rows": [
+      {
+        "bezirk": "Mitte",
+        "orders": 105,
+        "late_orders": 66.0,
+        "cost_eur": 116.25,
+        "per_order": 1.11
+      },
+      {
+        "bezirk": "Pankow",
+        "orders": 104,
+        "late_orders": 53.0,
+        "cost_eur": 53.5,
+        "per_order": 0.51
+      },
+      {
+        "bezirk": "Neukölln",
+        "orders": 104,
+        "late_orders": 48.0,
+        "cost_eur": 49.5,
+        "per_order": 0.48
+      },
+      {
+        "bezirk": "Friedrichshain-Kreuzberg",
+        "orders": 104,
+        "late_orders": 44.0,
+        "cost_eur": 47.25,
+        "per_order": 0.45
+      }
+    ],
+    "evidence": "analytics.operations · six-week Berlin replay",
+    "link": "#commercial",
+    "steps": [
+      "Read the order ledger",
+      "Group by district",
+      "Rank and normalize SLA charges"
+    ],
+    "chart": {
+      "label": "bezirk",
+      "value": "cost_eur"
+    },
+    "ms": 46.81,
+    "abstain": false
+  },
+  {
+    "id": "voucher",
+    "question": "Should we expand the voucher?",
+    "answer": "Stop the offer. The 28-day contribution effect is €-0.92 per eligible customer (95% interval €-1.16 to €-0.69).",
+    "kind": "Causal · randomized simulation",
+    "sql": "select arm, count(*) eligible, sum(if(orders=0,1,0)) zero_orders,\n          avg(margin) mean_eur, var_samp(margin) variance, avg(orders) frequency\n        from analytics.experiment group by arm order by arm limit 2",
+    "rows": [
+      {
+        "arm": "control",
+        "eligible": 4033,
+        "zero_orders": 1784.0,
+        "mean_eur": 4.7084056534,
+        "variance": 32.8569159346,
+        "frequency": 0.7386560873
+      },
+      {
+        "arm": "offer",
+        "eligible": 3967,
+        "zero_orders": 1533.0,
+        "mean_eur": 3.7880010083,
+        "variance": 24.8680556853,
+        "frequency": 0.8416939753
+      }
+    ],
+    "evidence": "analytics.experiment · randomized 28-day holdout",
+    "link": "#causal",
+    "steps": [
+      "Include all mature assignments",
+      "Check 50/50 allocation (p=0.461)",
+      "Estimate ITT and independent-arm uncertainty"
+    ],
+    "chart": {
+      "label": "arm",
+      "value": "mean_eur"
+    },
+    "ms": 64.02,
+    "abstain": false
+  },
+  {
+    "id": "hub",
+    "question": "Where should the next Berlin hub open?",
+    "answer": "Mitte + Schöneberg gains 17.19 points of coverage against Mitte alone. At €8 per order the plan yields €-269.31/day. Require €8.28 before network costs to break even.",
+    "kind": "Scenario · public road graph and population weights",
+    "sql": "",
+    "rows": [
+      {
+        "sites": "Mitte",
+        "coverage_pct": 37.86,
+        "margin_eur": -1422.22,
+        "break_even": 9.46,
+        "low_margin": -1211.78
+      },
+      {
+        "sites": "Mitte + Schöneberg",
+        "coverage_pct": 55.05,
+        "margin_eur": -269.31,
+        "break_even": 8.28,
+        "low_margin": -379.45
+      }
+    ],
+    "evidence": "network.engine.solve(mode='cost', anchor='Mitte', k=1,2) · bike · 20 minutes",
+    "link": "#hub",
+    "steps": [
+      "Hold Mitte open",
+      "Solve one and two sites",
+      "Stress demand by −20%"
+    ],
+    "chart": {
+      "label": "sites",
+      "value": "coverage_pct"
+    },
+    "ms": 2480.71,
+    "abstain": false
+  },
+  {
+    "id": "recovery",
+    "question": "How much could we recover from voucher leakage?",
+    "answer": "Repeat subsidies account for €117.00 of €417.00 voucher spend. Recovering half would add €58.50 at unchanged demand.",
+    "kind": "Scenario · fixed demand",
+    "sql": "select sum(leakage_eur) leakage, sum(contribution_margin_eur) booked,\n          sum(voucher_burn_eur) burn from analytics.operations limit 1",
+    "rows": [
+      {
+        "recovery_pct": 0,
+        "recovered_eur": 0.0,
+        "margin_eur": 2056.5
+      },
+      {
+        "recovery_pct": 25,
+        "recovered_eur": 29.25,
+        "margin_eur": 2085.75
+      },
+      {
+        "recovery_pct": 50,
+        "recovered_eur": 58.5,
+        "margin_eur": 2115.0
+      },
+      {
+        "recovery_pct": 75,
+        "recovered_eur": 87.75,
+        "margin_eur": 2144.25
+      },
+      {
+        "recovery_pct": 100,
+        "recovered_eur": 117.0,
+        "margin_eur": 2173.5
+      }
+    ],
+    "evidence": "analytics.operations · six-week Berlin replay",
+    "link": "#commercial",
+    "steps": [
+      "Read the order ledger",
+      "Isolate repeated subsidies",
+      "Sweep five recovery levels"
+    ],
+    "chart": {
+      "label": "recovery_pct",
+      "value": "recovered_eur"
+    },
+    "ms": 38.29,
+    "abstain": false
+  },
+  {
+    "id": "weather",
+    "question": "Was rain associated with late deliveries?",
+    "answer": "Wet hours differed from dry hours by +13.77 percentage points in late deliveries. The comparison excludes unknown rainfall. Shared hours and demand mix limit causal interpretation.",
+    "kind": "Association · observed rain and synthetic delays",
+    "sql": "select case when rain_mm is null then 'Unknown' when rain_mm>0 then 'Wet'\n          else 'Dry' end conditions, count(*) orders, sum(late) late_orders,\n          round(100*avg(late),2) late_pct from analytics.operations\n        group by 1 order by 1 limit 3",
+    "rows": [
+      {
+        "conditions": "Dry",
+        "orders": 393,
+        "late_orders": 196.0,
+        "late_pct": 49.87
+      },
+      {
+        "conditions": "Unknown",
+        "orders": 2,
+        "late_orders": 1.0,
+        "late_pct": 50.0
+      },
+      {
+        "conditions": "Wet",
+        "orders": 22,
+        "late_orders": 14.0,
+        "late_pct": 63.64
+      }
+    ],
+    "evidence": "analytics.operations · six-week Berlin replay · DWD 00433 station-hour rainfall",
+    "link": "#commercial",
+    "steps": [
+      "Read the order ledger",
+      "Separate missing station readings",
+      "Compare wet and dry late rates"
+    ],
+    "chart": {
+      "label": "conditions",
+      "value": "late_pct"
+    },
+    "ms": 42.9,
+    "abstain": false
+  }
+]

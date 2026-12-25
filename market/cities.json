@@ -1,0 +1,72 @@
+[
+  {
+    "city": "Berlin",
+    "year": 2025,
+    "population": 3685265,
+    "households": 2009000.0,
+    "single_pct": 52.56,
+    "children_pct": 18.91,
+    "income_eur": 25704.0,
+    "bike_pct": 12.8,
+    "commuters": 321219.0,
+    "jobs": 2081000.0,
+    "median_age": 41.2,
+    "density": 4342.6
+  },
+  {
+    "city": "Hamburg",
+    "year": 2025,
+    "population": 1862565,
+    "households": 986000.0,
+    "single_pct": 49.7,
+    "children_pct": 19.68,
+    "income_eur": 28416.0,
+    "bike_pct": 11.6,
+    "commuters": 354483.0,
+    "jobs": 1275000.0,
+    "median_age": 41.0,
+    "density": 2615.6
+  },
+  {
+    "city": "Munich",
+    "year": 2025,
+    "population": 1505005,
+    "households": 806000.0,
+    "single_pct": 50.37,
+    "children_pct": 18.11,
+    "income_eur": 33972.0,
+    "bike_pct": 12.8,
+    "commuters": 393827.0,
+    "jobs": 1166000.0,
+    "median_age": 39.6,
+    "density": 4828.6
+  },
+  {
+    "city": "Cologne",
+    "year": 2025,
+    "population": 1024621,
+    "households": 564000.0,
+    "single_pct": 48.4,
+    "children_pct": 18.97,
+    "income_eur": 27444.0,
+    "bike_pct": 13.6,
+    "commuters": 277941.0,
+    "jobs": 691000.0,
+    "median_age": 41.3,
+    "density": 2640.5
+  },
+  {
+    "city": "Frankfurt",
+    "year": 2025,
+    "population": 756021,
+    "households": 410000.0,
+    "single_pct": 53.9,
+    "children_pct": 18.29,
+    "income_eur": 29580.0,
+    "bike_pct": 11.3,
+    "commuters": 376442.0,
+    "jobs": 704000.0,
+    "median_age": 39.7,
+    "density": 3072.7
+  }
+]

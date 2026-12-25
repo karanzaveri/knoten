@@ -1,0 +1,56 @@
+version: 2
+models:
+  - name: stg_orders
+    columns:
+      - name: order_id
+        data_tests: [unique, not_null]
+  - name: stg_clickstream
+    columns:
+      - name: click_id
+        data_tests: [unique, not_null]
+  - name: stg_courier_routes
+    columns:
+      - name: order_id
+        data_tests: [unique, not_null]
+  - name: stg_support_tickets
+    columns:
+      - name: ticket_id
+        data_tests: [unique, not_null]
+  - name: quarantine_invalid_events
+    columns:
+      - name: row_id
+        data_tests: [unique, not_null]
+  - name: dim_berlin_zones
+    columns:
+      - name: zone_id
+        data_tests: [unique, not_null]
+  - name: dim_customers
+    columns:
+      - name: customer_id
+        data_tests: [unique, not_null]
+  - name: dim_promos
+    columns:
+      - name: promo_id
+        data_tests: [unique, not_null]
+  - name: fct_orders_unit_economics
+    columns:
+      - name: order_id
+        data_tests: [unique, not_null]
+      - name: zone_id
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_berlin_zones')
+                field: zone_id
+      - name: customer_id
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_customers')
+                field: customer_id
+      - name: promo_id
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_promos')
+                field: promo_id
