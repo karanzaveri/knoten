@@ -610,7 +610,13 @@ header strong img {
   margin-right: 7px;
   vertical-align: middle;
 }
-.landing main { max-width: 1680px; margin-inline: auto; }
+.landing main {
+  max-width: 1680px;
+  margin-inline-start: max(66px, calc((100% - 1680px + 66px) / 2));
+}
+.landing .title { flex-wrap: wrap; }
+.landing .proof > div { min-width: 0; }
+
 .landing .hero {
   grid-template-columns: minmax(0, 4fr) minmax(0, 6fr);
   gap: clamp(24px, 3.2vw, 54px);
@@ -640,6 +646,11 @@ header strong img {
   .landing .hero { grid-template-columns: minmax(0, 1fr); gap: 12px; }
   .landing .hero h1 { max-width: 18ch; }
   .landing .hero .theatre { height: clamp(260px, 46vh, 370px); }
+}
+@media (max-width: 650px) {
+  .landing main { margin-inline-start: 0; padding: 18px 14px 28px; }
+  .landing .hero h1 { font-size: clamp(30px, 8vw, 42px); overflow-wrap: anywhere; }
+  .landing .proof { gap: 14px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .landing *, .landing *::before, .landing *::after {
