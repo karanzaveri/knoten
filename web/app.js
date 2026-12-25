@@ -1,6 +1,9 @@
 const $ = (id) => document.getElementById(id),
   W = $("workspace"),
   pages = {
+    start: ["Knoten · overview","waypoints"],
+    dispatch: ["Courier simulation","bike"],
+    research: ["Research lab","microscope"],
     home: ["Command centre", "layout-dashboard"],
     live: ["Live operations", "radio"],
     incident: ["Incident review", "siren"],
@@ -74,6 +77,7 @@ function options(values, sel) {
     .join("");
 }
 async function get(path) {
+  if(window.frozen)return frozen(path)
   let result = await fetch(path);
   if (!result.ok) throw Error(path);
   return result.json();

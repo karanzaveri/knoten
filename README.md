@@ -1,5 +1,13 @@
 # Knoten | German Last-Mile Intelligence
 
+[Open the interactive site](https://karanzaveri.github.io/knoten/) · [Dispatch simulation](https://karanzaveri.github.io/knoten/#dispatch) · [Research laboratory](https://karanzaveri.github.io/knoten/#research) · [Six case studies](docs/research.md)
+
+![Berlin courier simulation](docs/landing.png)
+
+**Should couriers batch two orders?** I replayed 30 matched shifts with five dispatch rules. Batching improved mean contribution by €369.43 per shift versus nearest-first. It still lost €548.22 per shift. Cost matching achieved the highest on-time rate. I would test the two policies against each other on a fresh sample before rollout.
+
+The public edition runs precomputed comparisons in the browser. The full local edition supports live warehouse analysis and additional solver settings. [Simulation rules](dispatch/README.md) · [Population reconciliation](population/README.md) · [Evidence agent](analyst/README.md)
+
 I built Knoten to connect delivery operations, customer economics and expansion decisions. It is an independent portfolio project. Berlin roads, population, weather and Eurostat indicators come from public sources. Commercial records and event streams are synthetic. Financial results are scenario estimates.
 
 ![Knoten dispatch dashboard](docs/home.png)

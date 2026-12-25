@@ -1,4 +1,4 @@
-const fixed = ["hub", "network", "assistant"];
+const fixed = ["hub", "network", "assistant","dispatch","start","research"];
 function lab(d) {
   let control =
     page === "customer"
@@ -120,7 +120,9 @@ async function render() {
   clearTimeout(timer);
   const ticket = ++version;
   let next = location.hash.slice(1);
-  if (!Object.hasOwn(pages, next)) next = "home";
+  if (!Object.hasOwn(pages, next)) next = "start";
+  cancelAnimationFrame(animation)
+  document.body.classList.toggle("landing",next==="start")
   if (next !== page) {
     playing = false;
     stress = 0;
@@ -138,7 +140,9 @@ async function render() {
   W.classList.add("busy");
   try {
     let output, data;
-    if (["home", "live", "incident", "quality"].includes(page)) {
+    if(["start","dispatch","research"].includes(page)){
+      output=await researchView(page)
+    }else if (["home", "live", "incident", "quality"].includes(page)) {
       let d = await get("/api/ops?city=" + city + "&minute=" + minute);
       if (ticket !== version) return;
       current = d;
@@ -165,7 +169,10 @@ async function render() {
         ...(await get("/catalog.json")),
         ...(await get("/roads.json")),
       ]);
-    else if (page === "market") output = market(await get("/cities.json"));
+    else if (page === "market") {
+      audit=await get("/audit.json")
+      output = market(await get("/cities.json"))+populationAudit();
+    }
     else if (page === "architecture")
       output =
         title("Architecture & model cards") +
@@ -177,13 +184,15 @@ async function render() {
           )
           .join("") +
         "</div>";
-    else if (page === "assistant") output = assistant();
+    else if (page === "assistant") output = await investigations()+assistant();
     else
       output = lab(
         await get("/api/" + page + "?city=" + city + "&stress=" + stress),
       );
     if (ticket !== version) return;
     W.innerHTML = output;
+    if(page==="assistant")showEvidence(investigationCards[0])
+    if(page==="dispatch"||page==="start")runAnimation()
     if(page==="live")inspectReceipts($("type").value)
     lucide.createIcons();
     if ($("goal")) $("goal").value = mode;

@@ -98,6 +98,9 @@ def endpoint(route,q):
         return operations(city,number("minute",1170,900,1439))
     if route=="ask":
         return ask(q.get("q",[""])[0])
+    if route=="investigate":
+        from analyst.engine import run
+        return run(q.get("q",[""])[0])
     if route in ("forecast","twin","causal","commercial","customer","hub","expansion","policy"):
         return calculate(route,city,number("stress",0,0,50),choice("mode",["median","coverage","cost"]),
             number("k",2,1,3),number("minutes",20,10,40),choice("vehicle",["bike","car"]),bool(number("closure",0,0,1)))
@@ -122,6 +125,10 @@ class Handler(BaseHTTPRequestHandler):
                "/catalog.json":Path("market/catalog.json"),"/cities.json":Path("market/cities.json"),
                "/roads.json":Path("web/roads.json"),"/geo.json":Path("app_or_bi/berlin.json")}
         paths.update({"/"+p.name:p for p in STATIC.iterdir() if p.is_file()})
+        paths.update({"/dispatch.json":Path("dispatch/results.json"),
+                      "/audit.json":Path("population/audit.json"),
+                      "/analyst.json":Path("analyst/results.json"),
+                      "/evaluation.json":Path("analyst/evaluation.json")})
         if url.path in paths:
             p=paths[url.path]
             if p.exists():
