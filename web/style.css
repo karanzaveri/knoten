@@ -658,15 +658,6 @@ header strong img {
     transition-duration: .01ms !important;
   }
 }
-.career { max-width: 860px; margin: 0 auto; }
-.career > h1 { font-size: clamp(36px, 5vw, 66px); line-height: 1.02; letter-spacing: -.05em; }
-.career .bar { flex-wrap: wrap; margin-block: 24px; }
-.career button[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); }
-.career article { border-top: 1px solid var(--line); padding: 22px 0; }
-.career details { margin: 12px 0; }
-.career summary { cursor: pointer; }
-.career fieldset { border: 0; padding: 0; margin: 0; }
-.career .career-choice { display: block; padding: 8px 0; }
 
 :root {
   --shell: #0e1623;
