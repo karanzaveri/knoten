@@ -8,12 +8,19 @@
 .street-scene{z-index:1}
 .decision :is(label,small){color:#bed0e5}
 .decision select{border-color:#526879}
-.photograph{display:flex;align-items:center;justify-content:center;overflow:hidden}
+.photograph{background:#030d1a;display:flex;align-items:center;justify-content:center;overflow:hidden}
 .poster,.cutout{background:url(rider.png) center/100% 100%}
-.poster{position:relative;flex:none;width:max(100vw,calc((100svh - 72px)*1.7778));aspect-ratio:1672/940;container-type:inline-size}
+.poster{position:relative;flex:none;width:min(109vw,max(100vw,calc((100svh - 72px)*1.7778)));aspect-ratio:1672/941;container-type:inline-size}
 .type{position:absolute;left:4%;top:9%;font:24cqw/1.15 Anton,sans-serif;letter-spacing:-.04em;white-space:nowrap;overflow:hidden;color:#f5f2e7}
 .type span{display:inline-block}
-.cutout{position:absolute;inset:0;clip-path:polygon(48% 64%,49% 31%,54% 30%,58% 31%,61% 32%,63% 28%,67% 24%,69% 21%,70% 20%,70% 17%,72% 13%,75% 11%,78% 12%,79% 17%,78% 18%,79% 20%,78% 21%,78% 24%,76% 25%,76% 29%,79% 36%,82% 39%,84% 42%,87% 43%,90% 68%,100% 72%,100% 100%,45% 100%)}
+.cutout{
+ position:absolute;inset:0;pointer-events:none;
+ -webkit-mask:url(rider-mask.svg) center/100% 100% no-repeat;
+ mask:url(rider-mask.svg) center/100% 100% no-repeat;
+}
+.type{
+ mask-image:linear-gradient(100deg,#000f 8%,#000d 50%,#000b 100%);
+}
 .pitch{position:absolute;bottom:9%;left:5%;z-index:2}
 .pitch h1{font-size:clamp(34px,4vw,82px);letter-spacing:-.06em;line-height:1.04;margin:0 0 25px;color:white}
 .pitch button,.pitch a{font-size:15px;display:inline-flex;align-items:center;gap:22px;font-weight:550}
@@ -73,9 +80,11 @@
  .photograph,.street-scene{position:relative;min-height:max(630px,calc(100svh - 72px));scroll-margin-top:72px}
 }
 @media(min-aspect-ratio:3/2){
+ .poster{align-self:flex-start;margin-top:min(0px,calc((100svh - 72px - 56.28vw)*.26))}
  .photograph:after{content:"";position:absolute;inset:58% 46% 0 0;background:radial-gradient(ellipse at bottom left,#040b16cf,transparent 76%);pointer-events:none}
 }
 @media(max-aspect-ratio:4/5){
  .poster{margin-top:clamp(55px,22vw,14svh);width:min(185vw,92svh);margin-left:max(-77vw,-38svh)}
  .type{top:-17%;left:45%}
+ .poster{background-image:linear-gradient(#030d1a,transparent 19%),url(rider.png)}
 }
