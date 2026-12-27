@@ -23,11 +23,13 @@ function enterReplay() {
     stage.scrollIntoView({block:"start"});
     return;
   }
+  if (glide) return glide.scrollTo(document.querySelector(".journey").offsetHeight - document.querySelector(".stage").offsetHeight,{duration:1.15});
   window.scrollTo({top: document.querySelector(".journey").offsetHeight - document.querySelector(".stage").offsetHeight, behavior:"smooth"});
 }
 function mountStory() {
   updateScores();
   story = gsap.matchMedia();
+  setupStudio(story);
   story.add("(min-aspect-ratio: 3/2)", () => {
     const title = document.querySelector(".type");
     const pitch = document.querySelector(".pitch");
@@ -54,7 +56,7 @@ function mountStory() {
     const cover = document.querySelector(".photograph");
     const sequence = gsap.timeline({
       scrollTrigger: {
-        trigger:".journey", start:"top 72px", end:"bottom bottom", scrub:.42,
+        trigger:".journey", start:"top 72px", end:"bottom bottom", scrub:.22,
         onUpdate: self => {
           reveal.inert = self.progress < .6;
           cover.inert = !reveal.inert;
@@ -62,7 +64,7 @@ function mountStory() {
       }
     });
     reveal.inert = true;
-    sequence.to(".type", {xPercent:-24, duration:1},0)
+    sequence.to(".type", {xPercent:-8, duration:1},0)
       .to(".pitch,.signature",{y:12,opacity:0,duration:.4},0)
       .fromTo(reveal,{clipPath:"inset(0 0 0 100%)"},{clipPath:"inset(0 0 0 0%)",duration:.85,ease:"power2.inOut"},.11)
       .from(".decision > *",{y:20,opacity:0,stagger:.045,duration:.38},.67);

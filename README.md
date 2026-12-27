@@ -10,9 +10,11 @@
 
 [![Knoten dispatch view showing courier movement and policy results](docs/dispatch.png)](https://karanzaveri.github.io/knoten/#dispatch)
 
-**Try it in 30 seconds.** Choose **Follow the shift** on the opening screen. Watch 24 couriers handle 140 orders, then switch from **Batched** to **Cost-optimized**. On-time delivery rises from **58.64% to 62.76%**. Check what happens to shift contribution before picking a winner.
+**Try it in 30 seconds.** Choose **Follow the shift** on the opening screen. Watch 24 couriers handle 140 orders, then switch from **Batched** to **Cost-optimized**. On-time delivery rises from **58.64% to 62.76%**. Scroll down to compare the cost of each rule, then select a row to replay it in the dispatch dashboard.
 
 The map replays one shift. The figures summarize **30 matched modelled shifts** per policy. The €369 improvement compares batching with nearest-courier dispatch, with a paired 95% interval of **€355 to €384**. [Simulation methods](dispatch/README.md)
+
+[![The Berlin dispatch comparison shows shift contribution alongside on-time delivery for three policies](docs/shift-comparison.jpg)](https://karanzaveri.github.io/knoten/)
 
 ## 02 / Follow the decisions
 

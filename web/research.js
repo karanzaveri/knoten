@@ -81,12 +81,12 @@ async function researchView(key){
       <button onclick="enterReplay()">Follow the shift ${icon('arrow-down')}</button>
       <a href="#home">Control tower ↗</a>
     </div>
-    <div class="signature">Berlin, DE &nbsp; / &nbsp; 52°31′ N &nbsp; 13°24′ E</div>
+    <div class="signature"><i></i> Berlin &nbsp; DE &nbsp; / &nbsp; 52°31′ N &nbsp; 13°24′ E</div>
   </div>
   <div class="street-scene">
     <div class="decision">
-      <h2>One shift.<br>Five ways to run it.</h2>
-      <p>Keep the same 140 orders and 24 riders. Change how they’re matched.</p>
+      <div class="kicker">01 &nbsp; / &nbsp; Dispatch replay</div><h2>One shift.<br>Five ways to run it.</h2>
+      <p>Same 140 orders. Same 24 riders. Change the rule and watch the routes redraw.</p>
       <label>Dispatch rule<select id="rule" onchange="switchRule(this.selectedIndex)">${options(rows.map(x=>x.name),p.name)}</select></label>
       <div class="results" aria-live="polite"></div>
       <small>Average over 30 modelled Berlin shifts</small>
@@ -96,8 +96,21 @@ async function researchView(key){
   </div>
 </section>
 </div>
-<section class="directory"><h2>Inside Knoten</h2>
-${studies.map(([label,q,result,link])=>`<a href="#${link}"><span>${label}</span><b>${q}</b><span class="finding">${result}</span>${icon('arrow-up-right')}</a>`).join('')}
+<section class="verdict">
+ <div class="mesh" aria-hidden="true"></div>
+ <div class="finding-copy">
+  <div class="kicker">02 &nbsp; / &nbsp; The cost of dispatch</div>
+  <h2>€<span id="saving">${rows[2].delta.toFixed(2)}</span></h2>
+  <h3>saved per shift.</h3>
+  <p>Batching cut the average shift loss from €${Math.abs(rows[0].margin)} to €${Math.abs(rows[2].margin)}. Cost-optimized dispatch delivered ${(rows[3].reliability-rows[2].reliability).toFixed(2)} percentage points more orders on time.</p>
+  <a href="#dispatch">Compare the trade-off ${icon('arrow-up-right')}</a>
+ </div>
+ <div class="ledger"><div class="ledger-head">Shift contribution <span>On time</span></div>
+ ${[0,2,3].map(i=>`<button onclick="selected=${i};location.hash='dispatch'"><span>${rows[i].name}</span><b>−€${Math.abs(rows[i].margin).toFixed(2)}</b><strong>${rows[i].reliability}%</strong><i style="width:${100*rows[i].margin/rows[0].margin}%"></i></button>`).join('')}
+ <small>30 matched Berlin shifts · Rounded averages</small></div>
+</section>
+<section class="directory"><div class="kicker">03 &nbsp; / &nbsp; Case studies</div><h2>Inside Knoten</h2>
+${studies.map(([label,q,result,link],i)=>`<a href="#${link}"><span><em>0${i+1}</em>${label}</span><b>${q}</b><span class="finding">${result}</span>${icon('arrow-up-right')}</a>`).join('')}
 </section>
 <footer><span>Karan Zaveri</span><a href="#catalog">Data sources</a><a href="#architecture">Architecture</a><a href="${repo}">GitHub ↗</a></footer>`
  if(key==='dispatch')return title('Courier dispatch',`<label>Policy<select onchange="selected=this.selectedIndex;render()">${options(rows.map(x=>x.name),p.name)}</select></label>`)+stats({'Shift contribution':num(p.margin).replace('-', '−€'),'Fulfilment':p.minutes+' min','On time':p.reliability+'%','Utilization':p.utilization+'%'})+`<div class="split">${player()}<div class="card policy-list">
