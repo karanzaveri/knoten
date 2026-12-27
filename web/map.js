@@ -184,7 +184,7 @@ function draw() {
       ? "#ffb561"
       : layer === "Catchments"
         ? item.covered
-          ? "#51dfcb"
+          ? "#cefa69"
           : "#ff7988"
         : "#68d5ff";
     if (layer === "Catchments" && !hub) {
@@ -249,7 +249,7 @@ function applyPlan() {
 }
 function hubView(d) {
   return (
-    title("Berlin hub strategy") +
+    title("Hub strategy") +
     hubControls() +
     stats({
       "Within reach": d.coverage + "%",

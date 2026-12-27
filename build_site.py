@@ -9,7 +9,7 @@ from pathlib import Path
 target=Path("dist")
 target.mkdir(exist_ok=True)
 for path in Path("web").iterdir():
-    if path.is_file() and path.suffix in {".js",".css",".html",".json",".woff2",".txt",".svg"}:
+    if path.is_file() and path.suffix in {".js",".css",".html",".json",".woff2",".txt",".svg",".png"}:
         shutil.copyfile(path,target/path.name)
 assets={"network/map":"map","app_or_bi/berlin":"geo","market/catalog":"catalog","market/cities":"cities",
         "dispatch/results":"dispatch","analyst/results":"analyst","analyst/evaluation":"evaluation","population/audit":"audit"}

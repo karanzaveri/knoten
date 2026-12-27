@@ -723,3 +723,66 @@ header strong img {
     --guide-line: #b5bcae;
   }
 }
+.studio-links {display:none}
+.landing {--studio-space:clamp(24px,6vw,120px)}
+.landing nav:not(.open),.landing .tagline {display:none}
+.landing header {background:#061224;color:white;border:0;padding:0 4vw;height:72px}
+.landing header strong {font-size:25px;letter-spacing:-1px}
+.landing header img {filter:brightness(0) invert(1);width:28px;margin:0}
+.landing header :is(button,select){background:transparent;color:#e5eefa;border-color:#475369;color-scheme:dark}
+.landing header option {background:#071527}
+.landing nav.open {top:72px}
+.landing .studio-links {display:flex;gap:2.4vw;margin-right:2vw}
+.studio-links a {color:#dae5f6;text-decoration:none}
+.studio-links a:hover {color:white;text-decoration:underline;text-underline-offset:6px}
+.landing main {margin:72px 0 0;padding:0;max-width:none}
+.feature {display:flex;align-items:center;min-height:clamp(480px,42vw,820px);background:#051124 url(rider.png) right center/auto 100% no-repeat;position:relative;isolation:isolate;color:white}
+.feature:before {content:"";position:absolute;inset:0;background:linear-gradient(90deg,#051124 0%,#051124f0 25%,#05112499 44%,transparent 65%);z-index:-1}
+.intro {padding:40px 0 40px var(--studio-space)}
+.intro h1 {font-size:clamp(54px,6.1vw,126px);font-weight:600;line-height:1.02;letter-spacing:-.066em;margin:0}
+.intro p {font-size:clamp(16px,1.3vw,24px);max-width:39ch;color:#ccdaee;line-height:1.6;margin:26px 0 34px}
+.actions,.actions a {display:flex;align-items:center;gap:12px}
+.actions {gap:26px;flex-wrap:wrap}
+.actions a {font-size:15px;text-decoration:none;color:white;font-weight:550;min-height:48px}
+.actions a:first-child {background:#2559f1;border-radius:6px;padding:0 21px}
+.actions a:hover svg,.directory a:hover svg {transform:translateX(4px)}
+.scale {display:grid;grid-template-columns:repeat(4,1fr);padding:36px var(--studio-space);border-bottom:1px solid var(--line)}
+.scale div {display:grid;gap:4px;color:var(--muted);font-size:15px}
+.scale div+div {padding-left:4vw;border-left:1px solid var(--line)}
+.scale b {color:var(--text);font-size:clamp(34px,3.3vw,70px);letter-spacing:-.06em;line-height:1.2;font-weight:600}
+.comparison,.directory,.landing footer {padding:5vw var(--studio-space)}
+.comparison {display:grid;grid-template-columns:2fr 3fr;gap:5vw;align-items:center}
+.landing h2 {font-size:clamp(32px,3.5vw,68px);line-height:1.08;letter-spacing:-.055em;margin:0 0 24px}
+.comparison p {font-size:18px;line-height:1.65;color:var(--muted)}
+.directory {background:var(--panel)}
+.directory a,.landing footer {display:flex;gap:24px;align-items:center;border-top:1px solid var(--line)}
+.directory a {font-size:18px;color:var(--text);text-decoration:none;padding:22px 0}
+.directory span {color:var(--muted);width:22%;font-size:15px}
+.directory svg {margin-left:auto}
+.landing footer {flex-wrap:wrap}
+.landing footer span {margin-right:auto}
+@media(prefers-reduced-motion:no-preference){
+ .intro {animation:arrival .65s ease-out}
+ @keyframes arrival {from{opacity:0;transform:translateY(12px)}}
+ .actions svg,.directory svg {transition:transform .2s}
+}
+@media(max-width:1050px){.landing .studio-links{display:none}}
+@media(max-width:840px){
+ .landing header{gap:6px;padding:0 10px}
+ .landing header strong{font-size:19px}
+ .landing header img,.landing #tour svg{display:none}
+ .landing #city{max-width:90px}
+ .feature{align-items:flex-start;background-size:auto 78vw;background-position:right bottom;padding-bottom:66vw;min-height:0}
+ .feature:before{background:linear-gradient(0deg,transparent 0,transparent 50vw,#051124 78vw)}
+ .intro{padding:30px 22px 0}
+ .intro h1{font-size:clamp(37px,10.6vw,76px)}
+ .intro p{font-size:16px;margin:18px 0}
+ .actions{gap:15px}.actions a{font-size:13px;gap:6px}.actions a:first-child{padding:0 13px}
+ .scale{grid-template-columns:1fr 1fr;gap:24px 12px}
+ .scale div:nth-child(3){padding:0;border:0}
+ .comparison{grid-template-columns:100%;padding-block:42px}
+ .directory a{display:grid;grid-template-columns:1fr auto;gap:6px}
+ .directory span{width:auto;grid-column:1/-1}
+ .landing footer{gap:14px}
+}
+@media(max-width:380px){.landing #about{display:none}}

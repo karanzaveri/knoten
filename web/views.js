@@ -130,7 +130,10 @@ async function render() {
     zoom = 1;
     pan = [0, 0];
   }
+  const changedView = next !== page;
   page = next;
+  document.body.dataset.view = page;
+  if (changedView) nav.classList.remove("open");
   const berlinOnly = berlinOnlyPages.includes(page);
   city = berlinOnly ? "Berlin" : selectedCity;
   $("city").value = city;
@@ -140,6 +143,7 @@ async function render() {
   nav
     .querySelectorAll("a")
     .forEach((a) => a.classList.toggle("active", a.hash === "#" + page));
+  disposeStory();
   W.classList.add("busy");
   try {
     let output, data;
@@ -194,8 +198,19 @@ async function render() {
       );
     if (ticket !== version) return;
     W.innerHTML = output;
+    if (page !== "start") {
+      const area = groups.find(([, keys]) => keys.includes(page))[0];
+      const heading = W.querySelector(".title h1");
+      heading?.insertAdjacentHTML("beforebegin", `<span class="context">${area} / ${["catalog","architecture","research"].includes(page) ? "Knoten" : city}</span>`);
+      if (changedView && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        gsap.from(W.querySelectorAll(".title, .stats, .split, .grid, #workspace > .card"), {
+          y: 9, opacity: 0, duration: .32, stagger: .045, clearProps:"transform,opacity"
+        });
+      }
+    }
     if(page==="assistant")showEvidence(investigationCards[0])
     if(page==="dispatch"||page==="start")runAnimation()
+    if(page==="start")mountStory()
     if(page==="live")inspectReceipts($("type").value)
     lucide.createIcons();
     if ($("goal")) $("goal").value = mode;

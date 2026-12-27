@@ -8,14 +8,20 @@
     <link rel="stylesheet" href="/style.css" />
     <script defer src="/lucide.min.js"></script>
     <script defer src="/app.js"></script>
+    <link rel="stylesheet" href="/motion.css">
+    <script defer src="/gsap.min.js"></script>
+    <script defer src="/ScrollTrigger.min.js"></script>
+    <script defer src="/motion.js"></script>
+    <link rel="stylesheet" href="/workbench.css">
   </head>
   <body>
     <header>
       <button id="menu" aria-label="Toggle navigation">
         <i data-lucide="menu"></i></button
-      ><strong><img src="/knoten.svg" alt="" />Knoten</strong
+      ><strong><a href="#start"><img src="/knoten.svg" alt="" />Knoten</a></strong
       ><span class="tagline">Last-mile intelligence</span>
       <div class="grow"></div>
+<div class="studio-links"><a href="#dispatch">Dispatch</a><a href="#hub">Network planning</a><a href="#forecast">Forecasts</a><a href="#research">Research</a></div>
       <button id="tour"><i data-lucide="compass"></i>Guided demo</button
       ><select id="city" aria-label="Market">
         <option>Berlin</option>

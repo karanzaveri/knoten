@@ -1,16 +1,18 @@
-[![Knoten — German last-mile intelligence by Karan Zaveri, overlaid on Berlin street and hub routes](docs/cover.svg)](https://karanzaveri.github.io/knoten/)
+[![Knoten — Berlin last-mile intelligence. Open the interactive shift replay.](docs/landing.jpg)](https://karanzaveri.github.io/knoten/)
 
-# What should Berlin change before the next delivery peak?
+# Knoten · What does a faster delivery cost?
 
-Knoten is my workbench for deciding where to put couriers, when to batch orders, and whether a second hub or a voucher pays for itself. I built it around Berlin’s street network, with a five-city warehouse for forecasting and commercial analysis.
+**Batching saved €369 per shift. The shift still lost €548.** I built Knoten to see where delivery speed and profitability pull in different directions. The Berlin replay puts five dispatch rules on the same streets with the same orders. The wider workbench covers staffing, hub locations, forecasts and voucher experiments across a five-city warehouse.
 
-**[Open Knoten ↗](https://karanzaveri.github.io/knoten/)** · [Replay a shift](https://karanzaveri.github.io/knoten/#dispatch) · [Research lab](https://karanzaveri.github.io/knoten/#research) · [Case studies](docs/research.md)
+**[Open Knoten ↗](https://karanzaveri.github.io/knoten/)** · [Control tower](https://karanzaveri.github.io/knoten/#home) · [Compare dispatch rules](https://karanzaveri.github.io/knoten/#dispatch) · [Research lab](https://karanzaveri.github.io/knoten/#research) · [Case studies](docs/research.md)
 
 ## 01 / Put five dispatch policies on the same streets
 
 [![Knoten dispatch view showing courier movement and policy results](docs/dispatch.png)](https://karanzaveri.github.io/knoten/#dispatch)
 
-Over 30 matched shifts, batching improved mean contribution by **€369 per shift** against nearest-courier dispatch. The paired 95% interval was **€355 to €384**. The batch policy still lost **€548 per shift**, and cost-optimized assignment had the highest on-time rate. The next comparison is batching versus cost-based assignment, with contribution and on-time delivery tracked together. [Simulation methods](dispatch/README.md)
+**Try it in 30 seconds.** Choose **Follow the shift** on the opening screen. Watch 24 couriers handle 140 orders, then switch from **Batched** to **Cost-optimized**. On-time delivery rises from **58.64% to 62.76%**. Check what happens to shift contribution before picking a winner.
+
+The map replays one shift. The figures summarize **30 matched modelled shifts** per policy. The €369 improvement compares batching with nearest-courier dispatch, with a paired 95% interval of **€355 to €384**. [Simulation methods](dispatch/README.md)
 
 ## 02 / Follow the decisions
 
@@ -44,6 +46,8 @@ python run.py
 
 Open [the local workbench](http://127.0.0.1:8530). Use `python run.py --full` for the five-city dataset or `python run.py --workbench` for the Streamlit workbench.
 
-[Hosted regression run](https://github.com/karanzaveri/knoten/actions/runs/51788506409) · [Metric definitions](docs/metrics.md) · [Decision memo and German summary](docs/case.md)
+To preview the public edition with precomputed results, run `python build_site.py` followed by `python -m http.server 8080 --bind 127.0.0.1 --directory dist`. Open [the static build](http://127.0.0.1:8080/).
+
+[Regression runs](https://github.com/karanzaveri/knoten/actions/workflows/ci.yml) · [Metric definitions](docs/metrics.md) · [Decision memo and German summary](docs/case.md)
 
 Built by [Karan Zaveri](https://github.com/karanzaveri).

@@ -1,0 +1,84 @@
+gsap.registerPlugin(ScrollTrigger);
+let story;
+function disposeStory() {
+  story?.revert();
+  story = null;
+}
+function updateScores() {
+  const policy = simulation.policies[selected];
+  document.querySelector(".results").innerHTML =
+    `<div><b>${policy.reliability}%</b>On time</div><div><b>−€${Math.abs(policy.margin).toFixed(0)}</b>Shift contribution</div>`;
+}
+function switchRule(index) {
+  selected = index;
+  cancelAnimationFrame(animation);
+  runAnimation();
+  updateScores();
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches)
+    gsap.from(".results b", {y: 10, opacity: 0, duration: .32, stagger: .06});
+}
+function enterReplay() {
+  const stage = document.querySelector(".street-scene");
+  if (getComputedStyle(stage).position !== "absolute") {
+    stage.scrollIntoView({block:"start"});
+    return;
+  }
+  window.scrollTo({top: document.querySelector(".journey").offsetHeight - document.querySelector(".stage").offsetHeight, behavior:"smooth"});
+}
+function mountStory() {
+  updateScores();
+  story = gsap.matchMedia();
+  story.add("(prefers-reduced-motion: no-preference) and (min-height: 641px)", () => {
+    const title = document.querySelector(".type");
+    title.innerHTML = [...title.textContent].map(c => `<span>${c === " " ? "&nbsp;" : c}</span>`).join("");
+    gsap.from(".type span", {yPercent:110, duration:.88, stagger:.045, ease:"power4.out"});
+    gsap.from(".pitch > *", {opacity:0, y:22, duration:.7, delay:.46});
+    const reveal = document.querySelector(".street-scene");
+    const cover = document.querySelector(".photograph");
+    const sequence = gsap.timeline({
+      scrollTrigger: {
+        trigger:".journey", start:"top 72px", end:"bottom bottom", scrub:.42,
+        onUpdate: self => {
+          reveal.inert = self.progress < .6;
+          cover.inert = !reveal.inert;
+        }
+      }
+    });
+    reveal.inert = true;
+    sequence.to(".type", {xPercent:-24, duration:1},0)
+      .to(".pitch,.signature",{y:-45,opacity:0,duration:.4},0)
+      .fromTo(reveal,{clipPath:"inset(0 0 0 100%)"},{clipPath:"inset(0 0 0 0%)",duration:.85,ease:"power2.inOut"},.11)
+      .from(".decision > *",{y:20,opacity:0,stagger:.045,duration:.38},.67);
+    return () => { reveal.inert = cover.inert = false; title.textContent="LAST MILE"; };
+  });
+}
+
+function probeChart(input) {
+  const plot = input.parentElement;
+  const values = JSON.parse(plot.dataset.values);
+  const [label, estimate, actual, low, high] = values[input.valueAsNumber];
+  const output = plot.querySelector("output");
+  const parts = [label, (page === "forecast" ? "Forecast " : "Value ") + num(estimate)];
+  if (actual != null) parts.push((page === "forecast" ? "Actual " : "Comparison ") + num(actual));
+  if (low != null && high != null) parts.push("Range " + num(low) + "–" + num(high));
+  output.textContent = parts.join("  ·  ");
+  input.setAttribute("aria-valuetext", output.textContent);
+  output.hidden = false;
+  plot.querySelectorAll("circle").forEach((point,index) => {
+    point.classList.toggle("inspected", index === input.valueAsNumber);
+  });
+}
+W.addEventListener("pointermove", e => {
+  if (!e.target.matches(".probe")) return;
+  const input = e.target;
+  input.value = Math.round(input.max * e.offsetX / input.clientWidth);
+  probeChart(input);
+});
+for (const type of ["input","focusin"]) W.addEventListener(type, e => {
+  if (e.target.matches(".probe")) probeChart(e.target);
+});
+for (const type of ["pointerout","focusout"]) W.addEventListener(type, e => {
+  if (!e.target.matches(".probe")) return;
+  e.target.nextElementSibling.hidden = true;
+  e.target.parentElement.querySelector(".inspected")?.classList.remove("inspected");
+});

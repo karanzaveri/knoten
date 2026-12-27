@@ -71,12 +71,47 @@ function runAnimation(){
 async function researchView(key){
  if(!simulation)[simulation,staticMap,geo,audit,benchmark,evaluation]=await Promise.all(['dispatch','map','geo','audit','benchmark','evaluation'].map(n=>get('/'+n+'.json')))
  const rows=simulation.policies,p=rows[selected]
- if(key==='start')return `<section class="hero"><div><div class="eyebrow">BERLIN STREET SIMULATION</div><h1>How should Berlin <em>dispatch?</em></h1><p>Replay a shift with 24 couriers and compare five ways to assign orders. See when batching saves money and what it costs in delivery time.</p><div class="bar"><button class="primary" onclick="location.hash='dispatch'">Compare dispatch policies →</button><a href="#home">Open control tower</a></div></div><div>${player()}<small>${p.name} · Seed 0 · Simulated couriers on Berlin Detailnetz streets</small></div></section>
-<div class="proof">${[['€369','Mean saving per shift vs nearest'],['18,548','Berlin street links'],['7.69M','Orders in the five-city replay'],['30','Matched dispatch seeds']].map(([n,l])=>`<div><b>${n}</b>${l}</div>`).join('')}</div>
-<div class="title"><h1>Six decisions inside Knoten</h1><div class="grow"></div><button onclick="$('tour').click()">Take a guided tour →</button></div><div class="grid">${studies.map(([label,q,result,link])=>`<a class="case card pad" href="#${link}"><small>${label} ↗</small><h3>${q}</h3><p>${result}</p></a>`).join('')}</div>
-<div class="card pad"><h3>From streets to decisions</h3><p>Public roads, residents and rainfall anchor the geography. I generated the customer activity and operating costs to test decisions under controlled conditions.</p><div class="bar"><a href="#catalog">Public sources</a> → <a href="#architecture">DuckDB & dbt</a> → <a href="#research">Research lab</a> → <a href="#assistant">Evidence explorer</a></div><div class="bar"><a href="${repo}">GitHub ↗</a><a href="${repo}/blob/main/docs/research.md">Case studies & methods ↗</a><a href="#market">Berlin population audit</a></div></div>`
- if(key==='dispatch')return title('Street dispatch',`<label>Policy<select onchange="selected=this.selectedIndex;render()">${options(rows.map(x=>x.name),p.name)}</select></label>`)+stats({'Shift contribution':'€'+num(p.margin),'Fulfilment':p.minutes+' min','On time':p.reliability+'%','Utilization':p.utilization+'%'})+`<div class="split">${player()}<div class="card pad"><h3>${p.name}</h3><p>€${p.delta} per shift relative to nearest-first. Paired 95% interval €${p.ci_low} to €${p.ci_high}.</p><p>${dot(colors[0])}To pickup<br>${dot(colors[1])}To customer<br>${dot(colors[3])}Multi-order leg<br>${dot(colors[2])}Merchant</p><p>Numbers identify couriers. The clock shows elapsed hours and minutes. Stationary couriers drop off the map until their next trip.</p><small>Seed 0 replay · shift metrics average 30 seeds · 140 orders per run</small></div></div>`+table(rows)+`<p>Reliability uses all placed orders. Fulfilment time covers completed orders. Margin in EUR. <a href="${repo}/blob/main/dispatch/README.md">Policy rules and cost assumptions ↗</a></p>`
- return title('Research laboratory')+stats({'Published p-median':benchmark.published,'MILP optimum':benchmark.exact,'Greedy cost':benchmark.greedy,'Solver time':benchmark.solver_ms+' ms'})+`<div class="note">I reproduced the OR-Library pmed1 optimum on 100 nodes and five sites. Dijkstra and Floyd–Warshall agreed on every distance. This tests solver mechanics independently of Berlin demand.</div>
+ if(key==='start')return `
+<div class="journey">
+<section class="stage">
+  <div class="photograph">
+    <div class="poster"><div class="type" aria-hidden="true">LAST MILE</div><div class="cutout"></div></div>
+    <div class="pitch">
+      <h1>What does a faster<br>delivery cost?</h1>
+      <button onclick="enterReplay()">Follow the shift ${icon('arrow-down')}</button>
+      <a href="#home">Control tower ↗</a>
+    </div>
+    <div class="signature">Berlin, DE &nbsp; / &nbsp; 52°31′ N &nbsp; 13°24′ E</div>
+  </div>
+  <div class="street-scene">
+    <div class="decision">
+      <h2>One shift.<br>Five ways to run it.</h2>
+      <p>Keep the same 140 orders and 24 riders. Change how they’re matched.</p>
+      <label>Dispatch rule<select id="rule" onchange="switchRule(this.selectedIndex)">${options(rows.map(x=>x.name),p.name)}</select></label>
+      <div class="results" aria-live="polite"></div>
+      <small>Average over 30 modelled Berlin shifts</small>
+      <a href="#dispatch">Compare all five rules ↗</a>
+    </div>
+    <div class="screen">${player()}</div>
+  </div>
+</section>
+</div>
+<section class="directory"><h2>Inside Knoten</h2>
+${studies.map(([label,q,result,link])=>`<a href="#${link}"><span>${label}</span><b>${q}</b><span class="finding">${result}</span>${icon('arrow-up-right')}</a>`).join('')}
+</section>
+<footer><span>Karan Zaveri</span><a href="#catalog">Data sources</a><a href="#architecture">Architecture</a><a href="${repo}">GitHub ↗</a></footer>`
+ if(key==='dispatch')return title('Courier dispatch',`<label>Policy<select onchange="selected=this.selectedIndex;render()">${options(rows.map(x=>x.name),p.name)}</select></label>`)+stats({'Shift contribution':num(p.margin).replace('-', '−€'),'Fulfilment':p.minutes+' min','On time':p.reliability+'%','Utilization':p.utilization+'%'})+`<div class="split">${player()}<div class="card policy-list">
+    ${head("On-time delivery")}
+    ${rows.map((r,i)=>`<button class="policy-row" aria-pressed="${selected===i}" onclick="selected=${i};render()">
+      <span>${r.name}</span><b>${r.reliability}%</b>
+      <span class="meter"><i style="width:${r.reliability}%"></i></span>
+    </button>`).join("")}
+    <div class="pad"><strong>€${p.delta} per shift vs. nearest-first</strong>
+    <p>Paired 95% interval from €${p.ci_low} to €${p.ci_high}.</p>
+    <small>30 matched shifts · 140 orders each · Replay seed 0</small></div>
+  </div></div>
+  <div class="key">${dot(colors[0])}Pickup ${dot(colors[1])}Delivery ${dot(colors[3])}Batch ${dot(colors[2])}Merchant <span>Numbers identify moving couriers.</span></div>`+table(rows)+`<p>Reliability uses all placed orders. Fulfilment time covers completed orders. Margin in EUR. <a href="${repo}/blob/main/dispatch/README.md">Policy rules and cost assumptions ↗</a></p>`
+ return title('Research benchmarks')+stats({'Published p-median':benchmark.published,'MILP optimum':benchmark.exact,'Greedy cost':benchmark.greedy,'Solver time':benchmark.solver_ms+' ms'})+`<div class="note">I reproduced the OR-Library pmed1 optimum on 100 nodes and five sites. Dijkstra and Floyd–Warshall agreed on every distance. This tests solver mechanics independently of Berlin demand.</div>
 <div class="bar"><a href="https://people.brunel.ac.uk/~mastjjb/jeb/orlib/pmedinfo.html">OR-Library ↗</a><a href="#forecast">Forecast backtests</a><a href="#causal">Estimator stress tests</a><a href="#hub">Location models</a><a href="#dispatch">Dispatch replay</a></div>`+table(rows.map(r=>({policy:r.name,'Mean €':r.margin,'Storm €':r.storm_margin,'On time %':r.reliability,'Mean run ms':r.ms,'Paired 95% Δ €':r.ci_low+' to '+r.ci_high})))+`<div class="note">${evaluation.passed} bilingual answer checks · ${evaluation.abstentions} correct abstentions · median ${evaluation.median_ms} ms. <a href="#assistant">Inspect executed queries</a></div>`+populationAudit()
 }
 function populationAudit(){return `<div class="card pad"><h3>Where did the other half of Berlin go?</h3><p>The model represents ${audit.study_pct_register}% of the 31 December 2024 register. The study boundary accounts for almost all of the gap.</p>${table([['Registered residents',audit.registered_residents],['Citywide block total',audit.city_block_population],['Outside bounding box',audit.outside_bbox],['Centroid outside study area',audit.removed_by_centroid],['Retained population',audit.study_population],['Lost in aggregation',audit.aggregation_loss]].map(([stage,residents])=>({stage,residents})))}<p>The citywide block layer is ${audit.register_residual} below the register. The remaining difference is unresolved.</p><a href="${audit.register_url}">Official register ↗</a> · <a href="${audit.methodology_url}">Block methodology ↗</a></div>`}
@@ -88,6 +123,6 @@ async function investigateText(q){showEvidence(await get('/api/investigate?q='+e
 function showEvidence(r){
  if(!r||r.abstain){$('findings').textContent="Choose one of the six supported questions above.";return}
  let {label,value}=r.chart,max=Math.max(1,...r.rows.map(x=>Math.abs(x[value])))
- $('findings').innerHTML=`<div class="note"><b>${esc(r.kind)}</b><br>${esc(r.answer)}</div><div class="grid"><div class="card pad"><h3>${esc(value.replaceAll('_',' '))}</h3>${r.rows.map(x=>`<div>${esc(x[label])} · ${num(x[value])}</div><div class="track"><div style="width:${100*Math.abs(x[value])/max}%;--c:#51dfcb"></div></div>`).join('')}</div><div class="card pad"><h3>Evidence trail</h3><ol>${r.steps.map(s=>'<li>'+esc(s)+'</li>').join('')}</ol><p>${esc(r.evidence)}</p><a href="${r.link}">Inspect model →</a><details><summary>Executed calculation</summary><code>${esc(r.sql||r.evidence)}</code></details></div></div>${table(r.rows)}<br>`
+ $('findings').innerHTML=`<div class="note"><b>${esc(r.kind)}</b><br>${esc(r.answer)}</div><div class="grid"><div class="card pad"><h3>${esc(value === "eur" ? "Cost by category (€)" : value.replaceAll("_"," "))}</h3>${r.rows.map(x=>`<div>${esc(x[label])} · ${num(x[value])}</div><div class="track"><div style="width:${100*Math.abs(x[value])/max}%;--c:#51dfcb"></div></div>`).join('')}</div><div class="card pad"><h3>Evidence trail</h3><ol>${r.steps.map(s=>'<li>'+esc(s)+'</li>').join('')}</ol><p>${esc(r.evidence)}</p><a href="${r.link}">Inspect model →</a><details><summary>Executed calculation</summary><code>${esc(r.sql||r.evidence)}</code></details></div></div>${table(r.rows)}<br>`
 }
 

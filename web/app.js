@@ -1,7 +1,7 @@
 const $ = (id) => document.getElementById(id),
   W = $("workspace"),
   pages = {
-    start: ["Knoten · overview","waypoints"],
+    start: ["Overview","waypoints"],
     dispatch: ["Courier simulation","bike"],
     research: ["Research lab","microscope"],
     home: ["Command centre", "layout-dashboard"],
@@ -12,10 +12,10 @@ const $ = (id) => document.getElementById(id),
     hub: ["Hub optimizer", "warehouse"],
     twin: ["Digital twin", "sliders-horizontal"],
     forecast: ["Forecasting", "chart-spline"],
-    commercial: ["Commercial intelligence", "wallet"],
+    commercial: ["Unit economics", "wallet"],
     policy: ["Policy optimizer", "scale"],
     causal: ["Experiment lab", "flask-conical"],
-    customer: ["Customer intelligence", "users"],
+    customer: ["Customers", "users"],
     assistant: ["Analytics assistant", "messages-square"],
     quality: ["Observability", "activity"],
     catalog: ["Source catalogue", "database"],
@@ -32,7 +32,7 @@ const num = (n) =>
   typeof n == "number"
     ? n.toLocaleString("en-GB", { maximumFractionDigits: 2 })
     : esc(n);
-const colors = ["#62acff", "#51dfcb", "#ffb561", "#bd9cff", "#ff7988"];
+const colors = ["#62acff", "#cefa69", "#ffb561", "#bd9cff", "#ff7988"];
 const dot = (c) => `<span class="dot" style="--c:${c}"></span>`;
 const head = (name, action = "") =>
   `<div class="cardhead"><h2>${esc(name)}</h2><div class="grow"></div>${action}</div>`;
@@ -94,14 +94,24 @@ let page,
   geo,
   journey;
 const nav = $("nav");
-nav.innerHTML = Object.entries(pages)
-  .map(
-    ([key, [label, symbol]]) =>
-      `<a href="#${key}" title="${label}" aria-label="${label}">${icon(symbol)}${label}</a>`,
-  )
-  .join("");
-$("menu").onclick = () => nav.classList.toggle("open");
+const groups = [
+  ["Operations", ["home","dispatch","live","incident","quality"]],
+  ["Planning", ["forecast","twin","hub","network","policy"]],
+  ["Business", ["market","commercial","causal","customer"]],
+  ["Research", ["assistant","research","catalog","architecture"]]
+];
+const navLink = key => `<a href="#${key}" aria-label="${pages[key][0]}" title="${pages[key][0]}">${icon(pages[key][1])}${pages[key][0]}</a>`;
+nav.innerHTML = navLink("start") + groups.map(([label, keys]) =>
+  `<div class="section-label">${label}</div>${keys.map(navLink).join("")}`
+).join("");
+$("menu").onclick = () => {
+  if (page === "start" || innerWidth <= 1080) nav.classList.toggle("open");
+  else document.body.classList.toggle("compact");
+};
 nav.onclick = () => nav.classList.remove("open");
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape") nav.classList.remove("open");
+});
 $("city").onchange = (event) => {
   selectedCity = event.target.value;
   if (berlinOnlyPages.includes(page)) {
@@ -221,19 +231,24 @@ function chart(rows, bands = false) {
     '<svg class="chart" viewBox="0 0 600 210" role="img" aria-label="Trend chart">';
   for (let i = 0; i < 5; i++) {
     let v = min + ((max - min) * i) / 4;
-    html += `<path d="M42 ${Y(v)}H580" stroke="#29384a"/><text x="1" y="${Y(v) + 4}" fill="#9eb0ca" font-size="12">${num(+v.toFixed(1))}</text>`;
+    html += `<path d="M42 ${Y(v)}H580" stroke="var(--line)"/><text x="1" y="${Y(v) + 4}" fill="var(--muted)" font-size="12">${num(+v.toFixed(1))}</text>`;
   }
   if (bands && rows[0].low != null)
-    html += `<polygon points="${points("high")} ${points("low").split(" ").reverse().join(" ")}" fill="#51dfcb22"/>`;
+    html += `<polygon points="${points("high")} ${points("low").split(" ").reverse().join(" ")}" fill="var(--plot)" opacity=".12"/>`;
   for (let k of ["actual", "value"])
     if (rows[0][k] != null)
-      html += `<polyline fill="none" stroke="${k === "actual" ? colors[0] : colors[1]}" stroke-width="2.8" points="${points(k)}"/>`;
+      html += `<polyline fill="none" class="${k}" stroke="${k === "actual" ? "var(--series)" : "var(--plot)"}" stroke-width="2.8" points="${points(k)}"/>`;
   rows.forEach((r, i) => {
-    html += `<circle cx="${X(i)}" cy="${Y(r.value)}" r="3" fill="#51dfcb"><title>${esc(r.label)} · ${num(r.value)}</title></circle>`;
+    html += `<circle cx="${X(i)}" cy="${Y(r.value)}" r="3" fill="var(--plot)"><title>${esc(r.label)} · ${num(r.value)}</title></circle>`;
     if (i % Math.ceil(rows.length / 6) == 0)
-      html += `<text x="${X(i)}" y="199" text-anchor="middle" fill="#aab9cf" font-size="12">${esc(String(r.label).slice(-10))}</text>`;
+      html += `<text x="${X(i)}" y="199" text-anchor="middle" fill="var(--muted)" font-size="12">${esc(String(r.label).slice(-10))}</text>`;
   });
-  return html + "</svg>";
+  const values = rows.map(r => [r.label, r.value, r.actual, r.low, r.high]);
+  return `<div class="plot" data-values="${esc(JSON.stringify(values))}">
+    ${html}</svg>
+    <input class="probe" type="range" min="0" max="${rows.length - 1}" value="0" aria-label="Inspect chart by period">
+    <output hidden></output>
+  </div>`;
 }
 function eventRows(items) {
   return items
