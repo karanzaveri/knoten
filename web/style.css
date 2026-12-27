@@ -444,7 +444,7 @@ dialog {
   width: min(680px, 95vw);
   max-height: 85vh;
   overflow: auto;
-  color: white;
+  color: var(--text);
 }
 dialog::backdrop {
   background: #020610ae;
