@@ -1,4 +1,4 @@
-const fixed = ["hub", "network", "assistant","dispatch","start","research"];
+const berlinOnlyPages = ["hub", "network", "assistant", "dispatch", "start", "research"];
 function lab(d) {
   let control =
     page === "customer"
@@ -131,9 +131,12 @@ async function render() {
     pan = [0, 0];
   }
   page = next;
-  $("city").disabled = fixed.includes(page);
-  if ($("city").disabled) $("city").value = "Berlin";
-  city = $("city").value;
+  const berlinOnly = berlinOnlyPages.includes(page);
+  city = berlinOnly ? "Berlin" : selectedCity;
+  $("city").value = city;
+  $("city").title = berlinOnly
+    ? "This view covers Berlin. Select another city to open its command centre."
+    : "Select a city";
   nav
     .querySelectorAll("a")
     .forEach((a) => a.classList.toggle("active", a.hash === "#" + page));

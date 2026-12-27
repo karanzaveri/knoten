@@ -84,6 +84,7 @@ async function get(path) {
 }
 let page,
   city,
+  selectedCity = $("city").value,
   minute = 1170,
   playing = false,
   timer,
@@ -101,7 +102,14 @@ nav.innerHTML = Object.entries(pages)
   .join("");
 $("menu").onclick = () => nav.classList.toggle("open");
 nav.onclick = () => nav.classList.remove("open");
-$("city").onchange = () => render();
+$("city").onchange = (event) => {
+  selectedCity = event.target.value;
+  if (berlinOnlyPages.includes(page)) {
+    location.hash = "home";
+    return;
+  }
+  render();
+};
 $("about").onclick = () =>
   dialog(
     '<h3>About Knoten</h3><p>I built this independent project to explore where German delivery teams should add capacity, change pricing or open a hub.</p><p>Orders, dispatch events and commercial outcomes are synthetic. I combined them with public Berlin roads, boundaries, rainfall and population records. Routes show planning examples. The replay clock follows 30 November 2026 in UTC.</p><a href="#catalog" onclick="dialogClose()">Explore sources</a>',
