@@ -28,6 +28,23 @@ function enterReplay() {
 function mountStory() {
   updateScores();
   story = gsap.matchMedia();
+  story.add("(min-aspect-ratio: 3/2)", () => {
+    const title = document.querySelector(".type");
+    const pitch = document.querySelector(".pitch");
+    const poster = title.parentElement;
+    // Use layout offsets so the scroll animation never feeds back into the fit.
+    function fitPoster() {
+      const room = pitch.offsetTop - poster.offsetTop - title.offsetTop - 18;
+      title.style.setProperty("--fit", Math.min(1, Math.max(0, room / title.offsetHeight)));
+    }
+    const observer = new ResizeObserver(fitPoster);
+    for (const element of [pitch.parentElement, pitch, title]) observer.observe(element);
+    fitPoster();
+    return () => {
+      observer.disconnect();
+      title.style.removeProperty("--fit");
+    };
+  });
   story.add("(prefers-reduced-motion: no-preference) and (min-height: 641px)", () => {
     const title = document.querySelector(".type");
     title.innerHTML = [...title.textContent].map(c => `<span>${c === " " ? "&nbsp;" : c}</span>`).join("");
@@ -46,7 +63,7 @@ function mountStory() {
     });
     reveal.inert = true;
     sequence.to(".type", {xPercent:-24, duration:1},0)
-      .to(".pitch,.signature",{y:-45,opacity:0,duration:.4},0)
+      .to(".pitch,.signature",{y:12,opacity:0,duration:.4},0)
       .fromTo(reveal,{clipPath:"inset(0 0 0 100%)"},{clipPath:"inset(0 0 0 0%)",duration:.85,ease:"power2.inOut"},.11)
       .from(".decision > *",{y:20,opacity:0,stagger:.045,duration:.38},.67);
     return () => { reveal.inert = cover.inert = false; title.textContent="LAST MILE"; };
