@@ -4,7 +4,7 @@
 
 I used public Berlin geography and weather to construct a controlled test environment. Each case answers a separate management question. The figures describe model outputs or randomized simulations. None measures results for an employer.
 
-| Interview case | Evidence | What I would do |
+| Operating decision | Evidence | What I would do |
 |---|---|---|
 | [Hub location](../network/README.md) | Retaining Mitte and adding Schöneberg raises modeled 20-minute coverage by 17.19 points across 1,945,847 represented residents. At €8 per order the plan loses €269/day. | Test volume and lease terms against the €8.28 break-even point. |
 | [Voucher incrementality](case.md) | In 8,000 mature assignments, the repeat rate rose 4.35 points and contribution fell €0.92 per eligible customer. The 95% interval was −€1.16 to −€0.69. | Stop the flat offer. Keep zero-order customers in the next randomized holdout. |
