@@ -178,6 +178,50 @@ html[data-tone=bahn] .event small.event-name{color:color-mix(in srgb,var(--event
 .status-card{display:flex;flex-direction:column}
 .status-card>.row{flex:1;align-items:center;justify-content:center}
 .ring{flex:none}
+.replay-controls{
+ display:grid;grid-template-columns:minmax(0,auto) minmax(200px,1fr);
+ gap:10px 24px;align-items:end;padding:14px 16px;margin-block:0 18px
+}
+.replay-dates,.replay-clock{display:flex;align-items:end;gap:12px;min-width:0}
+.replay-dates{flex-wrap:wrap}
+.replay-dates label{display:grid;gap:4px;color:var(--muted);font-size:12px;min-width:0}
+.replay-dates :is(select,input){max-width:100%;margin:0;min-height:36px}
+.replay-dates input{background:var(--control);color:var(--text);border:1px solid var(--control-line);border-radius:7px;padding:4px 8px}
+.policy-select{display:inline-flex;align-items:center;gap:8px}
+:is(.policy-select,.replay-dates,.tour-duration) select:enabled{
+ appearance:none;padding-inline:12px 34px;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 6 8 10.5 12.5 6' fill='none' stroke='%23525957' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+ background-repeat:no-repeat;background-size:16px;background-position:right 10px center
+}
+html[data-tone=night] :is(.policy-select,.replay-dates,.tour-duration) select:enabled{
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 6 8 10.5 12.5 6' fill='none' stroke='%23c9c6bb' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
+}
+@media(forced-colors:active){
+ html[data-tone] :is(.policy-select,.replay-dates,.tour-duration) select:enabled{appearance:auto;background-image:none;padding-inline:10px}
+}
+.tour-duration{display:grid;gap:4px;width:max-content;max-width:100%;font-size:12px;color:var(--muted)}
+.tour-duration select{max-width:100%;margin:0}
+.tour-choices{display:grid;margin-top:16px;border-top:1px solid var(--line)}
+#detail .tour-choice{
+ display:flex;justify-content:space-between;align-items:center;text-align:left;gap:14px;
+ min-height:58px;width:100%;padding:10px 12px;border:0;border-bottom:1px solid var(--line);
+ border-radius:0;background:transparent;color:var(--text)
+}
+#detail .tour-choice:is(:hover,:focus-visible){background:var(--selected)}
+.tour-choice span{display:grid;gap:4px}
+.tour-choice small{color:var(--muted)}
+.tour-choice svg{color:var(--accent)}
+.replay-clock{align-items:center}
+.replay-clock .pill{white-space:nowrap}
+.replay-clock input{flex:1;min-width:0;width:100%;accent-color:var(--accent)}
+.replay-controls small{color:var(--muted);grid-column:1/-1}
+@media(max-width:1150px){
+ .replay-controls{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:550px){
+ .replay-dates label{flex:1 1 100%}
+ .replay-dates select{width:100%}
+}
 .status-item:nth-child(2) .dot{box-shadow:inset 0 0 0 1px #684b122b}
 .status-item{min-height:25px;font-variant-numeric:tabular-nums}
 .status-item .dot,.key .dot,.legend .dot,.cardhead .dot{width:10px;height:10px;flex:none}

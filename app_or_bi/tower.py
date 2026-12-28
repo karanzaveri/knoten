@@ -1,14 +1,16 @@
+from datetime import timedelta
+
 import numpy as np
 import pandas as pd
 import plotly.graph_objects as go
 import streamlit as st
-from control import load,stream,snapshot,investigate
+from control import CURRENT_DATE, FIRST_DATE, load,stream,snapshot,investigate
 from policy import optimize
 from causal import study
 
 @st.cache_data(show_spinner=False)
-def replay(folder,version):
-    return stream(load(folder))
+def replay(folder,version,selected,reference):
+    return stream(load(folder,selected,reference))
 
 @st.cache_data(show_spinner=False)
 def studies(stress):
@@ -63,10 +65,19 @@ def display(page,folder):
         st.write(f"**Repeat purchase could move by {100*change['repeat']:+.1f} percentage points.** I’d test the fee change first and track how many customers come back.")
         st.caption("Coverage is the served fraction. Fees, vouchers and minimum baskets in EUR. Promise in minutes. Christmas uses a stressed November forecast.")
         return
-    x,events=replay(folder,(folder/"hours.parquet").stat().st_mtime_ns)
     st.title("Where are deliveries slipping?" if page=="Control Tower" else "What drove the change?")
-    st.caption("30 November 2026    /    Compared with 23 November    •    Five cities    •    UTC")
-    clock=st.slider("Replay from hour",15,23,22)
+    a,b=st.columns(2)
+    selected=a.date_input("Replay day",CURRENT_DATE, min_value=FIRST_DATE+timedelta(days=1), max_value=CURRENT_DATE)
+    compare=b.selectbox("Compare with",["Same weekday last week","Previous day","Choose a date"])
+    reference=selected-timedelta(days=7 if compare=="Same weekday last week" else 1)
+    if compare=="Choose a date":
+        reference=b.date_input("Comparison date",reference,min_value=FIRST_DATE,max_value=reference,key=f"reference-{selected}")
+    if reference<FIRST_DATE:
+        st.info("The previous week falls outside the warehouse. Choose the previous day or a comparison date.")
+        return
+    x,events=replay(folder,(folder/"hours.parquet").stat().st_mtime_ns,selected,reference)
+    st.caption(f"{selected:%d %B %Y} / Compared with {reference:%d %B %Y} · Five cities · UTC")
+    clock=st.slider("Replay from hour",0,23,22)
     play=st.toggle("Play the evening shift · 10 minutes per second")
     if not play:
         st.session_state.tick=clock*60
@@ -87,7 +98,7 @@ def display(page,folder):
         evidence=investigate(closed)
         st.caption(f"AS OF {tick//60:02}:{tick%60:02} UTC    /    16:00–20:00 ORDER COHORT    /    CLOSED OUTCOMES")
         if alarm:
-            st.write(f"**Compared with last Monday**, late or cancelled orders changed by **{change*100:+.1f} percentage points** and contribution moved **€{deterioration:+.2f} per closed order**.")
+            st.write(f"**Compared with {reference:%d %B}**, late or cancelled orders changed by **{change*100:+.1f} percentage points** and contribution moved **€{deterioration:+.2f} per closed order**.")
         else:
             st.success("Within the selected service and contribution thresholds.")
         for col,(label,value) in zip(st.columns(4),[
@@ -106,10 +117,10 @@ def display(page,folder):
         if page=="Incident Review":
             dimension=st.selectbox("Breakdown",["driver","city","zone","active_hour","segment","merchant"])
             st.dataframe(evidence[evidence.dimension==dimension],hide_index=True,width="stretch")
-            st.caption("I used this week’s order volume to compare the two Mondays. The 95% ranges are in percentage points. Each breakdown looks at the same orders.")
+            st.caption("The comparison uses order volume on the selected day. The 95% ranges are in percentage points. Each breakdown looks at the same orders.")
             return
         fig=go.Figure()
-        for frame,label,color in [(before,"Previous Monday","#90A4AE"),(now,"Replay","#006B62")]:
+        for frame,label,color in [(before,reference.strftime("%d %b"),"#90A4AE"),(now,selected.strftime("%d %b"),"#006B62")]:
             rates=frame.groupby("city").failed.mean().sort_index()
             fig.add_bar(x=rates.index,y=rates.values,name=label,marker_color=color)
         fig.update_layout(height=280,yaxis_tickformat=".0%",legend=dict(orientation="h",y=1.22),
@@ -120,4 +131,4 @@ def display(page,folder):
             st.dataframe(feed.tail(12).iloc[::-1],hide_index=True)
     panel()
     st.divider()
-    st.write("**60-second walkthrough**   ·   Compare Berlin with last Monday → open Incident Review → inspect dispatch delays → test the Policy Optimizer.")
+    st.write("Compare two evenings, open Incident Review and check how long orders waited for a rider.")

@@ -3,6 +3,7 @@ import time
 import threading
 from http.client import HTTPConnection
 import tracemalloc
+from datetime import date
 from pathlib import Path
 from api import server
 from app_or_bi.control import *
@@ -33,6 +34,12 @@ for mode in ["demo","full"]:
     evidence=investigate(c)
     print(evidence[evidence.dimension=="driver"].to_string())
     assert "Dispatch outage" in evidence.slice.values
+    # A cross-month comparison must load both partitions without moving the fixed outage.
+    older, older_events=stream(load(folder,date(2025,12,25),date(2025,11,25),"Berlin"))
+    assert set(older.day_id)=={23,30}
+    assert not older.driver.eq("Dispatch outage").any()
+    _, early, _=snapshot(older,older_events,0)
+    assert early["open"]>=0
     df=pd.read_parquet(folder/"backtest.parquet")
     hourly=df[(df.zone<2)&(df.ts.dt.day==30)&df.hour.between(16,19)].pivot(index="zone",columns="hour",values="forecast").values
     start=time.perf_counter()

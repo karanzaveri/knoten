@@ -1,16 +1,33 @@
 """Historical event replay. All clock offsets in minutes from 00:00 UTC."""
+from datetime import date
+
 import duckdb
 import numpy as np
 import pandas as pd
 
-def load(folder):
+FIRST_DATE = date(2024, 12, 1)
+CURRENT_DATE = date(2026, 11, 30)
+REFERENCE_DATE = date(2026, 11, 23)
+
+
+def load(folder, selected=CURRENT_DATE, reference=REFERENCE_DATE, city=None):
+    dates = (selected, reference)
+    if not all(FIRST_DATE <= day <= CURRENT_DATE for day in dates):
+        raise ValueError("Replay date outside warehouse coverage")
+    if reference >= selected:
+        raise ValueError("Comparison date must precede the replay date")
+    partitions = sorted({str(folder / f"orders/month={day:%Y-%m}/*.parquet") for day in dates})
+    # Keep the existing replay cohort IDs for callers and receipt sequences.
     with duckdb.connect() as db:
         orders=db.execute("""
-        select id,customer,o.zone,h.city,day(o.ts) as day_id,hour(o.ts) as hour_id,
+        select id,customer,o.zone,h.city,
+               case when cast(o.ts as date)=? then 30 else 23 end as day_id,
+               cast(o.ts as date)=date '2026-11-30' as dispatch_outage_day,
+               hour(o.ts) as hour_id,
                minutes,pre_staff_ct/100 as contribution,incident,staff
         from read_parquet(?) o join read_parquet(?) h using(ts,zone)
-        where cast(o.ts as date) in (date '2026-11-23', date '2026-11-30')
-        order by id""",[str(folder/"orders/month=2026-11/*.parquet"),str(folder/"hours.parquet")]).df()
+        where cast(o.ts as date) in (?, ?) and (? is null or h.city=?)
+        order by id""",[selected,partitions,str(folder/"hours.parquet"),selected,reference,city,city]).df()
     return orders
 
 def stream(orders):
@@ -18,7 +35,7 @@ def stream(orders):
     x["segment"]=np.where(x.customer%3==0,"Frequent","Occasional")
     x["merchant"]=np.where(x.id%3==0,"Grocery","Restaurant")
     x["placed"]=x.hour_id*60+x.id%60
-    shock=(x.day_id==30)&(x.zone==0)&x.hour_id.between(16,19)
+    shock=x.get("dispatch_outage_day",x.day_id==30)&(x.zone==0)&x.hour_id.between(16,19)
     x["driver"]=np.select([shock,x.incident],["Dispatch outage","Road incident"],"Routine")
     x["prep"]=6+x.id%7+4*(x.merchant=="Grocery")
     x["delay"]=shock.astype(int)*32
@@ -56,7 +73,7 @@ def snapshot(x,events,minute):
     capacity=clean[clean.event=="Available"].sort_values("at").drop_duplicates(["day_id","zone"],keep="last")
     live=clean[clean.day_id==30]
     metrics=dict(processed=len(live),retries=len(raw[raw.day_id==30])-len(live),
-        late_events=int((live.lag>5).sum()),p95=float(live.lag.quantile(.95)),
+        late_events=int((live.lag>5).sum()),p95=None if live.empty else float(live.lag.quantile(.95)),
         staff=int(capacity[capacity.day_id==30].staff.sum()),
         open=int(((visible.day_id==30)&~visible.event.isin(["Delivered","Cancelled"])).sum()))
     return closed,metrics,live

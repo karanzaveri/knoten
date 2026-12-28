@@ -3,6 +3,7 @@ import json
 import os
 import mimetypes
 import time
+from datetime import date, timedelta
 from functools import lru_cache
 from http.server import BaseHTTPRequestHandler,ThreadingHTTPServer
 from pathlib import Path
@@ -11,7 +12,7 @@ from urllib.parse import urlparse,parse_qs
 
 import duckdb
 import pandas as pd
-from app_or_bi.control import load,stream,snapshot,investigate
+from app_or_bi.control import CURRENT_DATE, FIRST_DATE, REFERENCE_DATE, load,stream,snapshot,investigate
 
 CITIES=["Berlin","Hamburg","Munich","Frankfurt","Cologne"]
 FOLDER=Path(os.getenv("NETWORK_PATH","data/full" if Path("data/full/backtest.parquet").exists() else "data/demo"))
@@ -37,25 +38,33 @@ def ask(question):
     return dict(answer=f"{label} · {value:,.2f} {unit}",value=value,sql=sql,abstain=False,
                 ms=round((time.perf_counter()-start)*1000,2),cost_eur=0)
 
-@lru_cache(maxsize=1)
-def history():
-    return stream(load(FOLDER))
+@lru_cache(maxsize=8)
+def history(city, selected, reference):
+    return stream(load(FOLDER, selected, reference, city))
 
 @lru_cache(maxsize=32)
-def operations(city,minute):
-    x,e=history()
-    zones=x.loc[x.city==city,"zone"].unique()
-    closed,metrics,feed=snapshot(x[x.zone.isin(zones)],e[e.zone.isin(zones)],minute)
+def operations(city,minute,selected=CURRENT_DATE,reference=REFERENCE_DATE):
+    x,e=history(city,selected,reference)
+    closed,metrics,feed=snapshot(x,e,minute)
     now=closed[closed.day_id==30]
     prior=closed[closed.day_id==23]
     def indicators(f):
         return [len(f),round(100*(1-f.failed.mean()),1) if len(f) else 0,int(f.failed.sum()),round(f.margin.sum(),2)]
     trend=[]
-    for h in range(max(0,minute//60-11),minute//60+1):
-        trend.append([h,len(now[now.hour_id==h]),len(prior[prior.hour_id==h])])
+    failure_trend=[]
+    counts = closed.groupby(["day_id","hour_id"]).failed.agg(["size","mean"])
+    for hour in range(minute//60+1):
+        current_hour = counts.loc[(30,hour)] if (30,hour) in counts.index else None
+        prior_hour = counts.loc[(23,hour)] if (23,hour) in counts.index else None
+        trend.append([hour,int(current_hour["size"]) if current_hour is not None else 0,
+                           int(prior_hour["size"]) if prior_hour is not None else 0])
+        failure_trend.append(dict(hour=f"{hour:02}:00", outcomes=trend[-1][1],
+            selected_pct=round(100*current_hour["mean"],1) if current_hour is not None else None,
+            comparison_pct=round(100*prior_hour["mean"],1) if prior_hour is not None else None))
     events=feed[feed.id.notna()].tail(40).iloc[::-1][["id","event","received","zone","lag"]]
     return dict(metrics=metrics,current=indicators(now),prior=indicators(prior),trend=trend,
         activity=events.to_dict("records"),evidence=investigate(closed).to_dict("records"),
+        failure_trend=failure_trend,
         status=[int((~now.failed).sum()),int((now.failed & ~now.cancel).sum()),int(now.cancel.sum()),metrics["open"]],
         causes=now[now.failed].groupby("driver").size().to_dict())
 
@@ -95,7 +104,13 @@ def endpoint(route,q):
     if route=="health":
         return {"status":"ok"}
     if route=="ops":
-        return operations(city,number("minute",1170,900,1439))
+        selected=date.fromisoformat(q.get("date",[CURRENT_DATE.isoformat()])[0])
+        if not FIRST_DATE < selected <= CURRENT_DATE:
+            raise ValueError("date")
+        reference=date.fromisoformat(q.get("reference",[(selected-timedelta(days=7)).isoformat()])[0])
+        return operations(city,number("minute",1170,0,1439),selected,reference)
+    if route=="replay-dates":
+        return dict(first=FIRST_DATE.isoformat(),last=CURRENT_DATE.isoformat())
     if route=="ask":
         return ask(q.get("q",[""])[0])
     if route=="investigate":

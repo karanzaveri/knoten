@@ -175,7 +175,7 @@ async function researchView(key){
 ${studies.map(([label,q,result,link],i)=>`<a href="#${link}"><span><em>0${i+1}</em>${label}</span><b>${q}</b><span class="finding">${result}</span>${icon('arrow-up-right')}</a>`).join('')}
 </section>
 <footer><span>Karan Zaveri</span><a href="#catalog">Data sources</a><a href="#architecture">Architecture</a><a href="${repo}">GitHub ↗</a></footer>`
- if(key==='dispatch')return title('Courier dispatch',`<label>Policy<select onchange="selected=this.selectedIndex;render()">${options(rows.map(x=>x.name),p.name)}</select></label>`)+stats({'Shift contribution':num(p.margin).replace('-', '−€'),'Fulfilment':p.minutes+' min','On time':p.reliability+'%','Utilization':p.utilization+'%'})+`<div class="split">${player()}<div class="card policy-list">
+ if(key==='dispatch')return title('Courier dispatch',`<label class="policy-select">Policy<select onchange="selected=this.selectedIndex;render()">${options(rows.map(x=>x.name),p.name)}</select></label>`)+stats({'Shift contribution':num(p.margin).replace('-', '−€'),'Fulfilment':p.minutes+' min','On time':p.reliability+'%','Utilization':p.utilization+'%'})+`<div class="split">${player()}<div class="card policy-list">
     ${head("On-time delivery")}
     ${rows.map((r,i)=>`<button class="policy-row" aria-pressed="${selected===i}" onclick="selected=${i};render()">
       <span>${r.name}</span><b>${r.reliability}%</b>

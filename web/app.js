@@ -132,7 +132,7 @@ $("city").onchange = (event) => {
 };
 $("about").onclick = () =>
   dialog(
-    '<h3>About Knoten</h3><p>I built this independent project to explore where German delivery teams should add capacity, change pricing or open a hub.</p><p>Orders, dispatch events and commercial outcomes are synthetic. I combined them with public Berlin roads, boundaries, rainfall and population records. Routes show planning examples. The replay clock follows 30 November 2026 in UTC.</p><a href="#catalog" onclick="dialogClose()">Explore sources</a>',
+    '<h3>About Knoten</h3><p>I built this independent project to explore where German delivery teams should add capacity, change pricing or open a hub.</p><p>Orders, dispatch events and commercial outcomes are synthetic. I combined them with public Berlin roads, boundaries, rainfall and population records. Routes show planning examples. The selected replay day uses UTC.</p><a href="#catalog" onclick="dialogClose()">Explore sources</a>',
   );
 function dialogClose() {
   $("dialog").close();
@@ -177,15 +177,15 @@ const journeys = [
 ];
 $("tour").onclick = () =>
   dialog(
-    '<h3>Choose a decision</h3><p>Follow the evidence through the platform.</p><select id="length">' +
+    '<h3>Choose a decision</h3><p>Follow the evidence through the platform.</p><label class="tour-duration">Tour length<select id="length">' +
       options(["60 seconds", "5 minutes", "Technical deep dive"]) +
-      "</select>" +
+      '</select></label><div class="tour-choices">' +
       journeys
         .map(
           ([n, q], i) =>
-            `<button class="event" onclick="start(${i})"><div>${n}<small>${q}</small></div></button>`,
+            `<button class="tour-choice" onclick="start(${i})"><span><strong>${q}</strong><small>${n}</small></span>${icon("arrow-right")}</button>`,
         )
-        .join(""),
+        .join("") + "</div>",
   );
 function start(i) {
   let [label, goal, ...steps] = journeys[i],
@@ -278,17 +278,59 @@ const clock = (m) =>
   String(Math.floor(m / 60)).padStart(2, "0") +
   ":" +
   String(m % 60).padStart(2, "0");
+let replayDates, replayDay = "2026-11-30", comparisonMode = "week", customDay = "2026-11-23";
+const shortDate = new Intl.DateTimeFormat("en-GB", {day:"numeric", month:"short", year:"numeric", timeZone:"UTC"});
+const dateLabel = day => shortDate.format(new Date(day));
+function daysEarlier(day, count) {
+  const at = new Date(day);
+  at.setUTCDate(at.getUTCDate() - count);
+  return at.toISOString().slice(0, 10);
+}
+function comparisonDay() {
+  return comparisonMode === "custom" ? customDay : daysEarlier(replayDay, comparisonMode === "day" ? 1 : 7);
+}
+function setReplayDates(form) {
+  const {day, compare, custom} = form.elements;
+  if (!day.value || !form.checkValidity()) return;
+  replayDay = day.value;
+  comparisonMode = compare.value;
+  if (comparisonDay() < replayDates.first) comparisonMode = "custom";
+  if (custom) customDay = custom.value || replayDates.first;
+  if (customDay >= replayDay) customDay = daysEarlier(replayDay, 1);
+  playing = false;
+  render();
+}
 function playback() {
-  return `<span class="pill">${dot(colors[1])}30 Nov · ${clock(minute)} UTC</span><input aria-label="Replay minute" type="range" min="900" max="1439" value="${minute}" onchange="minute=+this.value;render()"><button onclick="playing=!playing;render()">${icon(playing ? "pause" : "play")}${playing ? "Pause" : "Replay"}</button>`;
+  const day = replayDates.public
+    ? `<select name="day">${Object.entries(replayDates.public).map(([value,label]) =>
+        `<option value="${value}" ${value === replayDay ? "selected" : ""}>${dateLabel(value)} · ${esc(label)}</option>`).join("")}</select>`
+    : `<input name="day" type="date" min="${daysEarlier(replayDates.first,-1)}" max="${replayDates.last}" value="${replayDay}" required>`;
+  const modes = [["week","Same weekday last week"],["day","Previous day"]];
+  if (!replayDates.public) modes.push(["custom","Choose a date"]);
+  const custom = comparisonMode === "custom"
+    ? `<label>Comparison date<input name="custom" type="date" min="${replayDates.first}" max="${daysEarlier(replayDay,1)}" value="${customDay}" required></label>`
+    : "";
+  return `<div class="card replay-controls">
+    <form class="replay-dates" onchange="setReplayDates(this)" onsubmit="return false">
+      <label>Replay day${day}</label>
+      <label>Compare with<select name="compare">${modes.map(([value,label]) =>
+        `<option value="${value}" ${value === comparisonMode ? "selected" : ""}>${label}</option>`).join("")}</select></label>
+      ${custom}
+    </form>
+    <div class="replay-clock">
+      <span class="pill">${icon("clock-3")}${clock(minute)} UTC</span>
+      <input aria-label="Replay time in UTC" aria-valuetext="${clock(minute)} UTC" type="range" min="0" max="1439" value="${minute}" oninput="this.setAttribute('aria-valuetext',clock(+this.value)+' UTC')" onchange="minute=+this.value;render()">
+      <button onclick="if (!playing && minute >= ${replayDates.public ? 1425 : 1439}) minute=0;playing=!playing;render()">${icon(playing ? "pause" : "play")}${playing ? "Pause" : "Replay"}</button>
+    </div>
+    <small>Comparing the same time on ${dateLabel(comparisonDay())}</small>
+  </div>`;
 }
 function overview(d) {
   let m = d.metrics,
     [total, rate, failed, margin] = d.current;
   let delta = rate - d.prior[1];
-  let top = title(
-    page === "home" ? "Operations overview" : pages[page][0],
-    playback(),
-  );
+  const referenceLabel = dateLabel(comparisonDay());
+  let top = title(page === "home" ? "Operations overview" : pages[page][0]) + playback();
   if (page === "quality")
     return (
       top +
@@ -296,7 +338,7 @@ function overview(d) {
         "Unique receipts": m.processed,
         "Retries removed": m.retries,
         "Over 5 min late": m.late_events,
-        "P95 latency": m.p95 + " min",
+        "P95 latency": m.p95 == null ? "—" : m.p95 + " min",
       }) +
       '<div class="card">' +
       head("Event receipts · minutes after midnight") +
@@ -304,22 +346,27 @@ function overview(d) {
       "</div>"
     );
   if (page === "incident") {
-    let lead = d.evidence[0];
+    let lead = d.evidence.find(row => row.dimension === "zone" && row.reference === "same slice" && row.excess > 0);
     return (
       top +
       (lead
-        ? `<div class="note"><b>${esc(lead.slice)} · ${lead.excess} excess failures</b><br>Check dispatch waits and supply against last Monday. At the reference margin per order the difference would be €${num(-lead.margin_change)}. Recheck late and cancelled orders after the next shift.<br>${city} · Wartezeiten und Schichtbesetzung prüfen. Verspätungen und Stornierungen nach der nächsten Schicht vergleichen.</div>`
+        ? `<div class="note"><b>Zone ${esc(lead.slice)} · ${lead.excess} more late or cancelled orders than expected</b><br>Check dispatch waits and rider availability against ${referenceLabel}.<br>${city} · Wartezeiten und verfügbare Kuriere prüfen.</div>`
         : "") +
       '<div class="card">' +
       head(
-        "Evening comparison · 16:00–20:00",
+        "Evening comparison · 16:00–20:00 UTC",
         '<select aria-label="Evidence dimension" onchange="filterEvidence(this.value)">' +
           options(["All", ...new Set(d.evidence.map((r) => r.dimension))]) +
           "</select>",
       ) +
       '<div id="evidence">' +
       table(d.evidence) +
-      "</div></div><p>Approximate 95% ranges in percentage points. Breakdowns overlap. Check the reference group before attributing a cause.</p>"
+      "</div></div><p>Approximate 95% ranges in percentage points. Breakdowns overlap. Check the reference group before attributing a cause.</p>" +
+      '<div class="card">' + head("Incident history by order hour") +
+      '<p class="pad">Share of delivered or cancelled orders that were late or cancelled at the replay time. Hours are in UTC.</p>' +
+      table(d.failure_trend.map(row => ({hour:row.hour, outcomes:row.outcomes,
+        [dateLabel(replayDay)]:row.selected_pct == null ? "—" : row.selected_pct + "%",
+        [referenceLabel]:row.comparison_pct == null ? "—" : row.comparison_pct + "%"}))) + "</div>"
     );
   }
   const statuses = [
@@ -347,13 +394,13 @@ function overview(d) {
       },
       [
         "Across both zones",
-        (delta >= 0 ? "+" : "") + delta.toFixed(1) + " pp vs last Monday",
+        total && d.prior[0] ? (delta >= 0 ? "+" : "") + delta.toFixed(1) + " pp vs " + referenceLabel : "Waiting for comparable outcomes",
         "Late or cancelled",
         "Latest shift reports",
       ],
     ) +
     `<div class="split"><div class="card">${city === "Berlin" ? mapCard("Delivery network") : head(city + " · orders by hour") + chart(d.trend.map(([label, value, actual]) => ({ label, value, actual })))}</div><div class="card">${head("Recent activity", '<button class="flat" onclick="allEvents()">View all →</button>')}<div class="activity">${eventRows(d.activity.slice(0, 10))}</div></div></div>
-<div class="bottom"><div class="card">${head("Closed orders by placement hour", dot(colors[1]) + "Today " + dot(colors[0]) + "Last Monday")}<div class="pad">${chart(d.trend.map(([h, value, actual]) => ({ label: h + ":00", value, actual })))}</div></div>
+<div class="bottom"><div class="card">${head("Closed orders by placement hour", dot(colors[1]) + dateLabel(replayDay) + " " + dot(colors[0]) + referenceLabel)}<div class="pad">${chart(d.trend.map(([h, value, actual]) => ({ label: h + ":00", value, actual })))}</div></div>
 <div class="card status-card">${head("Delivery status")}<div class="row pad">${ring}<div class="grow">${statuses.map(([l, color], i) => `<div class="row status-item">${dot(color)}${l}<div class="grow"></div>${num(d.status[i])}</div>`).join("")}</div></div></div>
 <div class="card">${head("Exception context", '<a href="#incident">Inspect →</a>')}<div class="pad">${Object.entries(
       d.causes,

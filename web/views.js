@@ -150,7 +150,11 @@ async function render() {
     if(["start","dispatch","research"].includes(page)){
       output=await researchView(page)
     }else if (["home", "live", "incident", "quality"].includes(page)) {
-      let d = await get("/api/ops?city=" + city + "&minute=" + minute);
+      replayDates ??= await get("/api/replay-dates");
+      if (ticket !== version) return;
+      const d = await get("/api/ops?" + new URLSearchParams({
+        city, minute, date: replayDay, reference: comparisonDay()
+      }));
       if (ticket !== version) return;
       current = d;
       output = overview(d);

@@ -16,15 +16,17 @@ I used public Berlin streets, population records and weather data. I generated t
 
 Nearly one in three evening orders is late or cancelled. Your team wants to bring in extra riders. **Where does the waiting start?**
 
-Knoten tracks when each order was placed, prepared, assigned to a rider and delivered or cancelled. The manager can rewind the evening and compare each area with the same hours on the previous Monday, one week earlier. The replay counts repeated updates once and shows delayed updates only when they would have reached the team.
+Knoten tracks when each order was placed, prepared, assigned to a rider and delivered or cancelled. The manager can rewind a full day and compare it with the previous day or the same weekday a week earlier. Incident Review shows which order hours had the most late or cancelled deliveries. The replay counts repeated updates once and shows delayed updates only when they would have reached the team.
 
 [![Operations overview with a Berlin map, recent orders and delivery status](docs/home.png)](https://karanzaveri.github.io/knoten/?tone=night#home)
 
-The replay covers orders placed between **5 PM and 9 PM Berlin time on Monday, 30 November 2026**. At 11 PM, **34% of those with a known outcome were late or cancelled** across the five cities. The comparison uses the same hours on Monday, 23 November.
+One example is the dispatch incident on **Monday, 30 November 2026**. Across the five cities, **34% of orders placed between 5 PM and 9 PM with a known outcome at 11 PM were late or cancelled**. Those are Berlin local times. In the replay, which uses UTC, the report is at 22:00. The comparison uses the same hours on 23 November.
 
 The central Berlin service zone accounted for about 720 more late or cancelled orders than expected at the previous week’s rate. Knoten calls this zone “Berlin Core.” It represents central-city demand in the model and does not correspond to the Mitte district alone.
 
 I had deliberately delayed rider assignments in the central Berlin service zone to see if the review would find the right area. It did. On a real shift, the manager would still need to confirm the cause.
+
+**Try a different day.** The public demo includes a Friday, two Sundays (one with observed rain in Berlin) and Christmas Day alongside the Monday incident. The local workbench lets you choose any two dates in the 24-month warehouse. Christmas orders are part of the generated warehouse and use its usual calendar and weather assumptions.
 
 > **Manager’s next move**
 >

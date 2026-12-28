@@ -8,7 +8,11 @@ async function frozen(path){
  if(!path.startsWith('/api/'))return loadJSON(path.slice(1))
  const url=new URL(path,location.href),route=url.pathname.split('/').pop(),params=url.searchParams
  const market=params.get('city'),term=(params.get('q')||'').toLowerCase().replace(/[?.!]/g,'').trim()
- if(route==='ops')return (await loadJSON(market+'.json'))[Math.floor(+params.get('minute')/15)*15]
+ if(route==='replay-dates')return loadJSON('replay-dates.json')
+ if(route==='ops'){
+  const file=['replay',market,params.get('date'),params.get('reference')].join('-')+'.json'
+  return (await loadJSON(file))[Math.floor(+params.get('minute')/15)*15]
+ }
  if(['hub','expansion'].includes(route))return (await loadJSON(route+params.get('k')+'.json'))[params.get('mode')+'-'+params.get('closure')]
  if(route==='ask'){
  const answers=await loadJSON('answers.json')
