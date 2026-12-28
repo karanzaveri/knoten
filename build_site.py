@@ -27,8 +27,7 @@ def change(file,*pairs):
     path.write_text(content,encoding="utf8")
 
 change("index.html",('src="/','src="./'),('href="/','href="./'),
-       ('<title>', '<script defer src="./public.js"></script><title>'),
-       ('Last-mile intelligence','Public edition · Precomputed scenarios'))
+       ('<title>', '<script defer src="./public.js"></script><title>'))
 change("style.css",("/inter.woff2","./inter.woff2"))
 change("views.js",("[0, 5, 10, 15, 20, 30, 40, 50]","[0, 20, 50]"),
        ("Math.min(1439, minute + 5)","Math.min(1425, minute + 15)"),("minute < 1439","minute < 1425"))

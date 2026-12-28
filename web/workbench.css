@@ -65,9 +65,13 @@ body:not(.landing) .bar button{white-space:normal;text-align:left}
 body:not(.landing) .card+.card{margin-top:16px}
 body:not(.landing) :is(.grid,.split,.bottom,.stats)>.card+.card{margin-top:0}
 @media(min-width:1081px){
+ body:not(.landing) header{padding-left:15px}
  body.compact:not(.landing){--rail:66px}
- body.compact:not(.landing) nav a{font-size:0;gap:0;justify-content:center}
- body.compact:not(.landing) .section-label{font-size:0;margin:6px;border-bottom:1px solid var(--line)}
+ body.compact:not(.landing) nav{scrollbar-width:none;padding:12px;overflow-x:hidden}
+ body.compact:not(.landing) nav::-webkit-scrollbar{display:none}
+ body.compact:not(.landing) nav .section-label + a{margin-top:12px}
+ body.compact:not(.landing) nav a{font-size:0;gap:0;justify-content:center;padding-inline:0}
+ body.compact:not(.landing) .section-label{display:none}
 }
 @media(max-width:1080px){
  body:not(.landing) nav:not(.open){display:none}
@@ -89,7 +93,7 @@ body:not(.landing) :is(.grid,.split,.bottom,.stats)>.card+.card{margin-top:0}
  body:not(.landing) .key span:last-child{margin-left:0}
  body:not(.landing) .cardhead{padding:12px}
 }
-@media(prefers-color-scheme:light){
+html[data-mode=light]{
  body:not(.landing){--base:#f4f5f1;--shell:#fafbf8;--panel:white;--line:#d5ddd9;--text:#101f29;--muted:#4b606d;--accent:#356100;--selected:#e2f5c5;--control:white;--control-line:#bbc9cb;--badge:#e3f3d9;--note:#e7efe4;--plot:#467800;--series:#1a64b7;--primary-ink:white}
  body:not(.landing) .event small[style]{color:var(--muted)!important}
  body:not(.landing) .chart+.dot{background:var(--plot)}
@@ -112,7 +116,7 @@ body:not(.landing) .plot circle.inspected{r:5px;stroke:var(--text);stroke-width:
  body[data-view=hub] .bar select{padding-inline:6px;max-width:95px}
  body[data-view=hub] .bar label:has(input){justify-content:start}
 }
-@media(prefers-color-scheme:light){
+html[data-mode=light]{
  body:not(.landing) .cardhead .dot:nth-of-type(1){background:var(--plot)}
  body:not(.landing) .cardhead .dot:nth-of-type(2){background:var(--series)}
 }

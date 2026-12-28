@@ -22,7 +22,7 @@ function setupStudio(media){
   media.add("(prefers-reduced-motion:no-preference) and (min-width:960px)",()=>{
     const host=document.querySelector(".mesh");
     let active=false, effect;
-    const watch=new IntersectionObserver(async ([entry])=>{
+    const syncMesh=async entry=>{
       active=entry.isIntersecting;
       if(!active){effect?.destroy();effect=null;return}
       if(!window.WebGLRenderingContext || navigator.connection?.saveData)return;
@@ -30,10 +30,17 @@ function setupStudio(media){
         meshReady??=loadLocal("three.min.js").then(()=>loadLocal("vanta.net.min.js"));
         await meshReady;
         if(!active||effect||!host.isConnected)return;
-        effect=VANTA.NET({el:host,backgroundColor:0x071019,color:0xbbf869,points:10,spacing:16,maxDistance:22,showDots:true,scale:1.35,touchControls:false,gyroControls:false});
+        effect=VANTA.NET({el:host,backgroundColor:parseInt(getComputedStyle(host).getPropertyValue('--poster').trim().slice(1),16),color:parseInt(getComputedStyle(host).getPropertyValue('--net').trim().slice(1),16),points:10,spacing:16,maxDistance:22,showDots:true,scale:1.35,touchControls:false,gyroControls:false});
       }catch{host.hidden=true}
-    },{rootMargin:"120px"});
+    };
+    const watch=new IntersectionObserver(([entry])=>syncMesh(entry),{rootMargin:"80px"});
+    function recolour(){
+      if(!active)return;
+      effect?.destroy(); effect=null;
+      syncMesh({isIntersecting:true});
+    }
+    window.addEventListener("editionchange",recolour);
     watch.observe(host);
-    return ()=>{active=false;watch.disconnect();effect?.destroy()};
+    return ()=>{active=false;window.removeEventListener("editionchange",recolour);watch.disconnect();effect?.destroy()};
   });
 }

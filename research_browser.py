@@ -13,8 +13,24 @@ with sync_playwright() as pw:
     page.wait_for_timeout(800)
     print(page.title(),page.inner_text("h1"),page.inner_text("#moving"),flush=True)
     page.screenshot(path="docs/landing.png")
-    page.click("text=Compare dispatch policies")
+    page.click("text=Follow the shift")
+    page.locator(".street-scene a[href='#dispatch']").click()
     page.wait_for_selector("#workspace select")
+    for _ in range(2):
+        page.click("#menu")
+        assert page.get_attribute("#menu","aria-expanded")=="false"
+        assert not page.locator(".section-label").first.is_visible()
+        assert page.evaluate("""() => {
+            const rail = document.querySelector("nav")
+            return rail.scrollWidth === rail.clientWidth &&
+                [...rail.querySelectorAll("a svg")].every(icon => {
+                    const box = icon.getBoundingClientRect()
+                    return Math.abs(box.left + box.width/2 - rail.clientWidth/2) < 1
+                })
+        }""")
+        page.click("#menu")
+        assert page.locator(".section-label").first.is_visible()
+        page.click("#edition")
     page.select_option("#workspace select",index=3)
     page.wait_for_selector("text=Cost-optimized",state="attached")
     page.click("#pause")

@@ -204,7 +204,7 @@ async function render() {
       heading?.insertAdjacentHTML("beforebegin", `<span class="context">${area} / ${["catalog","architecture","research"].includes(page) ? "Knoten" : city}</span>`);
       if (changedView && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
         gsap.from(W.querySelectorAll(".title, .stats, .split, .grid, #workspace > .card"), {
-          y: 9, opacity: 0, duration: .32, stagger: .045, clearProps:"transform,opacity"
+          y: 6, opacity: 0, duration: .25, stagger: .04, clearProps:"transform,opacity"
         });
       }
     }
@@ -212,6 +212,13 @@ async function render() {
     if(page==="dispatch"||page==="start")runAnimation()
     if(page==="start")mountStory()
     if(page==="live")inspectReceipts($("type").value)
+    for(const element of W.querySelectorAll(".stat b")){
+      if(/^(?:€[-−]|[-−]€)/.test(element.textContent))element.classList.add("loss");
+    }
+    for(const field of W.querySelectorAll("select")){
+      if(field.options.length===1){field.disabled=true;field.title="Fixed for this scenario"}
+    }
+    sortable();
     lucide.createIcons();
     if ($("goal")) $("goal").value = mode;
     if ($("canvas")) {
@@ -221,6 +228,8 @@ async function render() {
           get("/geo.json"),
         ]);
       if (ticket !== version) return;
+      await loadLand();
+      if(ticket!==version)return;
       mountMap(data || staticMap);
     }
     if (playing && minute < 1439)

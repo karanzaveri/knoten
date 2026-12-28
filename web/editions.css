@@ -1,0 +1,50 @@
+html[data-mode][data-tone] body {
+ --base:#f6f5ef;--shell:#fffefa;--panel:#fff;--text:#1b201f;--muted:#525957;--line:#d6d7ce;
+ --accent:#006953;--series:#484942;--extra:#7e458d;--warn:#bd361d;--cta:#ffce00;--action:#171815;
+ --bar:#1b1b19;--barink:#fffdf6;--railbg:#212221;--railink:#e0e0d9;--active:#ffce00;--activeink:#141411;
+ --map-bg:#edece2;--map-roads:#b8b8ac;--map-label:#393d36;--map-hub:#a85400;--map-pickup:#bd3321;--map-drop:#00725e;--map-batch:#703f90;
+ --selected:#fff0a6;--veil:#fffef9f5;--primary-ink:white;--poster:#ffce00;--posterink:#1b1b16;--net:#8a4500;--call:#191a16;--callink:#fff;
+ --highlight:#ffe259;--rest:#fff;--head:#1a1b18;--headink:#fff;--number:#191a16;--hero:#fff8df;
+ color-scheme:light
+}
+html[data-mode][data-tone=night] body{
+ --base:#171716;--shell:#242421;--panel:#282825;--text:#fff9ec;--muted:#c9c6bb;--line:#484941;
+ --accent:#ffbc53;--series:#95e1bf;--extra:#dfbaff;--warn:#ff9179;--cta:#ff784b;--action:#221509;
+ --bar:#10110f;--barink:#fff9eb;--railbg:#1e1f1b;--railink:#d7d7ca;--active:#ff784b;--activeink:#211207;
+ --map-bg:#ebe8db;--map-roads:#b0aa9b;--map-label:#393a31;--map-hub:#954511;--map-pickup:#006655;--map-drop:#c12e11;--map-batch:#672283;
+ --selected:#4c3525;--veil:#282924fa;--primary-ink:#191711;--poster:#1a1916;--posterink:#fffaec;--net:#ff7043;--number:#ff965e;
+ --call:#abebbd;--callink:#172416;--highlight:#493721;--rest:#272821;--head:#b5edbf;--headink:#182b21;--hero:#ffe6c3;
+ color-scheme:dark
+}
+html[data-mode][data-tone] body header{background:var(--bar);color:var(--barink);border-color:transparent}
+html[data-mode][data-tone] body header :is(.tagline,#menu,#about,a,strong,button,select){color:var(--barink);background:transparent}
+html[data-mode][data-tone] body header :is(button,select){border-color:color-mix(in srgb,var(--barink) 35%,transparent)}
+html[data-mode][data-tone] body header #tour{background:var(--cta);color:var(--action);border-color:transparent}
+html[data-mode][data-tone=bahn] body header #tour{background:#191a17;color:#fff}
+html[data-mode][data-tone] body header strong img{filter:brightness(0) invert(1)}
+html[data-mode]:is([data-tone=bahn],[data-tone=kiosk]) body header strong img{filter:brightness(0)}
+html[data-mode][data-tone] body nav{background:var(--railbg);border:0}
+html[data-mode][data-tone] body nav :is(a,.section-label){color:var(--railink)}
+html[data-mode][data-tone] body nav .section-label{opacity:.83;letter-spacing:0;font-size:12px}
+html[data-mode][data-tone] body nav a:is(.active,:hover){background:var(--active);color:var(--activeink)}
+html[data-mode][data-tone] body .stat:nth-child(2) b,html[data-mode][data-tone] body .stat:nth-child(4) b{color:var(--text)}
+html[data-mode][data-tone] body .stat:nth-child(3) b{color:var(--accent)}
+html[data-mode][data-tone] body .policy-list .cardhead{background:var(--head);color:var(--headink)}
+html[data-mode][data-tone] body .policy-list .policy-row[aria-pressed=true]{background:var(--selected);color:var(--text)}
+html[data-mode][data-tone] body .policy-row .meter i{background:var(--series)}
+html[data-mode][data-tone] body .policy-row[aria-pressed=true] .meter i{background:var(--accent)}
+html[data-mode][data-tone] body .type{color:var(--hero)}
+html[data-mode][data-tone] body.landing .verdict{background:var(--poster);color:var(--posterink)}
+html[data-mode][data-tone] body.landing .verdict :is(.kicker,.finding-copy p){color:var(--posterink)}
+html[data-mode][data-tone] .finding-copy h2{color:var(--number)}
+html[data-mode][data-tone] body.landing .finding-copy a{background:var(--call);color:var(--callink)}
+html[data-mode][data-tone] body .verdict .ledger{background:var(--rest);color:var(--text);border:0}
+html[data-mode][data-tone] body .film-label .dot{background:var(--map-drop)!important}
+html[data-mode][data-tone] body .landing .mesh{opacity:.6}
+html[data-mode][data-tone=bahn] body:not(.landing) :is(.card,.theatre,button,select,nav a,.scroll),html[data-mode][data-tone=bahn] .ledger{border-radius:2px}
+html[data-mode][data-tone=bahn] body:not(.landing) h1{font-weight:760;letter-spacing:-.06em}
+html[data-mode][data-tone=bahn] .policy-list .cardhead{border-left:7px solid #ffce00}
+html[data-mode][data-tone=night] body:not(.landing) h1{font:normal clamp(38px,3.2vw,60px)/1.1 Anton,sans-serif;letter-spacing:0}
+html[data-mode][data-tone=night] body .policy-row[aria-pressed=true] .meter i{background:#ff874d}
+html[data-mode][data-tone=night] body .film-label .dot{background:#ff874d!important}
+@media(max-width:700px){html[data-mode][data-tone] body:not(.landing) h1{font-size:32px}}

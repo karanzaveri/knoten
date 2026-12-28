@@ -1,0 +1,29 @@
+html[data-mode] body{
+ --plot:var(--accent);--control:var(--panel);--control-line:color-mix(in srgb,var(--line),var(--muted) 32%);--badge:var(--selected);--selected:color-mix(in srgb,var(--accent) 15%,var(--panel));--film-panel:var(--veil);--film-line:var(--line);--overlay:var(--veil);--note:var(--selected);--stripe:var(--base);--table-head:var(--selected);--table-hover:var(--selected);--table-ink:var(--text);--surface-hover:var(--selected);--map-drop:var(--accent);--map-pickup:var(--series);--map-batch:var(--extra);--lime:var(--accent);--blue:var(--series);--amber:var(--warn);--pink:var(--extra);accent-color:var(--accent)
+}
+html[data-mode] body header,html[data-mode] .landing :is(main,.street-scene,footer,.verdict,.directory){background:var(--base);color:var(--text);border-color:var(--line)}
+html[data-mode] body header :is(button,select,option),html[data-mode] .decision select{background:var(--panel);border-color:var(--control-line);color:var(--text);color-scheme:inherit}
+html[data-mode] body header #tour,html[data-mode] .landing :is(.pitch button,.finding-copy a){background:var(--cta);color:var(--action);border-color:transparent;font-weight:650}
+html[data-mode] body header :is(.tagline,#menu,#about),html[data-mode] .landing :is(.decision p,.decision label,.decision small,.finding-copy p,.ledger-head,.ledger small,.ledger button span,.directory span){color:var(--muted)}
+html[data-mode] header :is(a,strong),html[data-mode] .ledger button,html[data-mode] .landing .results div:last-child b{color:var(--text)}
+html[data-mode=light][data-mode][data-mode] header strong img{filter:none}
+html[data-mode] .landing :is(.kicker,.decision a,.results div:first-child b,.ledger button:hover strong){color:var(--accent)}
+html[data-mode] .ledger{background:var(--veil);border-color:var(--control-line)}
+html[data-mode] .ledger button,html[data-mode] .directory a{border-color:var(--line)}
+html[data-mode] .ledger button i{background:var(--series)}
+html[data-mode] .ledger button:nth-of-type(2) i{background:var(--accent)}
+html[data-mode] .landing .directory,html[data-mode] .landing .street-scene{background:var(--shell)}
+html[data-mode] .mesh{mask-image:linear-gradient(100deg,transparent 4%,#0002 40%,#0009)}
+html[data-mode] .stat:nth-child(2) b{color:var(--series)}
+html[data-mode] .stat:nth-child(3) b{color:var(--accent)}
+html[data-mode] .stat:nth-child(4) b{color:var(--extra)}
+html[data-mode] body[data-view=dispatch] .stat:first-child b{color:var(--warn)}
+html[data-mode] .film-label .dot{background:var(--accent)!important}
+html[data-mode] .pitch button:hover,html[data-mode] .finding-copy a:hover{filter:brightness(1.09)}
+html[data-mode] .type{color:#fff}
+html[data-tone=solar][data-tone][data-tone] .type{color:#fff1df}
+html[data-mode] .signature i{background:var(--cta)}
+html[data-mode] .landing .photograph{color:white}
+html[data-mode] .landing .pitch a{color:white}
+html[data-mode] .meter i{border-radius:4px}
+html[data-mode] .meter{height:5px}

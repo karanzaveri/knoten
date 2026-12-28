@@ -33,10 +33,9 @@
 .ledger small{display:block;margin-top:22px;color:#abbfd1}
 .directory .kicker{color:#455550}
 .landing .directory h2{font-size:clamp(54px,7vw,145px);letter-spacing:-.07em;margin-bottom:4vw}
-.landing .directory a{gap:2vw;grid-template-columns:18% 1fr 31% 28px;padding-block:28px;text-decoration:none;transition:background-color .25s,box-shadow .25s}
+.landing .directory a{gap:2vw;grid-template-columns:18% 1fr 31% 28px;padding-block:28px;text-decoration:none;outline-offset:3px}
 .directory em{display:block;margin-bottom:6px}
 .directory .finding{line-height:1.55;font-size:15px}
-.directory a:hover,.directory a:focus-visible{background:#ddfb91;box-shadow:0 0 0 100vmax #ddfb91;clip-path:inset(0 -100vmax)}
 .directory svg{transition:transform .24s}
 .directory a:hover svg{transform:translate(3px,-3px)}
 .landing footer{padding-block:3vw}

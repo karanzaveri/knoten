@@ -14,7 +14,7 @@ function mapCard(name, wide = false) {
       name,
       `<select aria-label="Map layer" onchange="layer=this.value;draw() ">${options(page==="hub"?["Routes", "Population", "Catchments", "Districts"]:["Routes","Population","Districts"], layer)}</select><button class="flat" aria-label="Full screen" onclick="document.fullscreenElement?document.exitFullscreen():$('map').requestFullscreen()">${icon("maximize")}</button>`,
     ) +
-    `<div class="map ${wide ? "wide" : ""}" id="map"><canvas id="canvas" aria-label="Berlin road network. Select a numbered hub or delivery area for details."></canvas><div class="controls"><button aria-label="Zoom in" onclick="scaleMap(1.25)">+</button><button aria-label="Zoom out" onclick="scaleMap(.8)">−</button><button aria-label="Reset map" onclick="pan=[0,0];zoom=1;draw()">${icon("locate-fixed")}</button></div><div class="legend" id="legend"></div><div id="tip" class="tip" hidden></div><span class="credit">Berlin Detailnetz · AfS Berlin-Brandenburg 2024 · <a href="#catalog">Sources</a></span></div>`
+    `<div class="map ${wide ? "wide" : ""}" id="map"><canvas id="canvas" aria-label="Berlin road network. Use arrow keys and Enter or select a hub or delivery area for details."></canvas><div class="controls"><button aria-label="Zoom in" onclick="scaleMap(1.25)">+</button><button aria-label="Zoom out" onclick="scaleMap(.8)">−</button><button aria-label="Reset map" onclick="pan=[0,0];zoom=1;draw()">${icon("locate-fixed")}</button></div><div class="legend" id="legend"></div><div id="tip" class="tip" hidden></div><span class="credit">Berlin Detailnetz · AfS 2024 · <a href="#catalog">Sources</a></span></div>`
   );
 }
 function scaleMap(f) {
@@ -55,6 +55,21 @@ function mountMap(data) {
     start = null;
   };
   canvas.onpointercancel = () => (start = null);
+  canvas.onpointerleave = () => { $("tip").hidden=true; };
+  canvas.tabIndex=0;
+  let index=-1;
+  canvas.onkeydown=e=>{
+    if(!markers.length)return;
+    if(e.key==="Enter"&&index>=0){showPlace(markers[index].item);return}
+    if(e.key==="Escape"){$("tip").hidden=true;index=-1;draw();return}
+    if(!["ArrowRight","ArrowLeft"].includes(e.key))return;
+    e.preventDefault();
+    index=(index+markers.length+(e.key==="ArrowRight"?1:-1))%markers.length;
+    draw();
+    const m=markers[index], ctx=canvas.getContext("2d");
+    ctx.beginPath();ctx.arc(m.x,m.y,17,0,Math.PI*2);ctx.strokeStyle="#181916";ctx.lineWidth=2;ctx.stroke();
+    $("tip").hidden=false;$("tip").textContent=m.item.name+" · Enter for details";
+  };
   function nearest(e) {
     return markers
       .slice()
@@ -98,33 +113,21 @@ function draw() {
   }
   ctx.lineJoin = "round";
   ctx.lineCap = "round";
-  Object.entries(geo.districts).forEach(([name, g], i) => {
+  const colors=["#9c4016","#00664e","#ffc621","#693f80","#bd2741"];
+  baseMap(ctx,project,w,h);
+  if(layer==="Districts")Object.values(geo.districts).forEach((g,i)=>{
     ctx.beginPath();
-    for (let poly of g.type === "Polygon" ? [g.coordinates] : g.coordinates)
-      line(poly[0]);
-    ctx.fillStyle = layer === "Districts" ? colors[i % 5] + "25" : "#0c1826";
-    ctx.fill();
-    ctx.strokeStyle = layer === "Districts" ? "#86a2be" : "#24354a";
-    ctx.stroke();
+    for(const poly of g.type==="Polygon"?[g.coordinates]:g.coordinates)line(poly[0]);
+    ctx.fillStyle=colors[i%5]+"32";ctx.fill();ctx.strokeStyle="#544936";ctx.stroke();
   });
-  ctx.beginPath();
-  staticMap.roads.forEach(line);
-  ctx.strokeStyle = "#25394f";
-  ctx.lineWidth = 0.85;
-  ctx.stroke();
-  ctx.beginPath();
-  staticMap.roads.filter((p) => p.length > 12).forEach(line);
-  ctx.strokeStyle = "#40566b";
-  ctx.lineWidth = 1.15;
-  ctx.stroke();
   let data = networkData;
   if (layer === "Routes")
     data.routes.forEach((path, i) => {
-      let color = colors[i % 4];
+      let color = colors[[0,1,3,4][Math.floor(i / 4) % 4]];
       ctx.beginPath();
       line(path);
       ctx.lineWidth = 1.7;
-      ctx.strokeStyle = color + "bd";
+      ctx.strokeStyle = color + "bf";
       ctx.stroke();
     });
   ctx.textAlign = "center";
@@ -141,12 +144,13 @@ function draw() {
     ["FRIEDRICHSHAIN", 13.46, 52.517],
     ["TEMPELHOF", 13.4, 52.466],
   ]) {
+    if(w<520 && name!=='BERLIN' && zoom<1.3) continue;
     let [x, y] = project([a, b]);
     ctx.font = name === "BERLIN" ? "bold 17px Inter" : "600 10px Inter";
-    ctx.strokeStyle = "#09131f";
+    ctx.strokeStyle = "#fffcf2";
     ctx.lineWidth = 4;
     ctx.strokeText(name, x, y);
-    ctx.fillStyle = "#b8c9de";
+    ctx.fillStyle = "#494636";
     ctx.fillText(name, x, y);
   }
   if (layer === "Routes")
@@ -159,14 +163,14 @@ function draw() {
           )
         ],
       );
-      ctx.fillStyle = colors[i % 5];
+      ctx.fillStyle = colors[[0,1,3,4][Math.floor(i / 4) % 4]];
       ctx.beginPath();
       ctx.arc(x, y, 10, 0, Math.PI * 2);
       ctx.fill();
-      ctx.strokeStyle = "#071523";
+      ctx.strokeStyle = "#fffcf2";
       ctx.lineWidth = 1.5;
       ctx.stroke();
-      ctx.fillStyle = "#071523";
+      ctx.fillStyle = "#fffcf2";
       ctx.fillRect(x - 6, y - 4, 7, 6);
       ctx.fillRect(x + 2, y - 2, 4, 4);
       for (let dx of [-3, 4]) {
@@ -181,12 +185,12 @@ function draw() {
       hub = !item.plz;
     markers.push({ x, y, item });
     let color = hub
-      ? "#ffb561"
+      ? colors[2]
       : layer === "Catchments"
         ? item.covered
-          ? "#cefa69"
-          : "#ff7988"
-        : "#68d5ff";
+          ? colors[1]
+          : colors[4]
+        : "#504339";
     if (layer === "Catchments" && !hub) {
       const radius = Math.max(5,Math.min(26,Math.sqrt(item.population)/9))*zoom;
       ctx.beginPath();
@@ -213,7 +217,7 @@ function draw() {
     ctx.arc(x, y, hub ? 13 : 3.1, 0, Math.PI * 2);
     ctx.fillStyle = color;
     ctx.fill();
-    ctx.strokeStyle = "#09131f";
+    ctx.strokeStyle = "#fffcf2";
     ctx.lineWidth = 2;
     ctx.stroke();
     if (hub) {
@@ -229,7 +233,7 @@ function draw() {
       ? dot(colors[1]) + "In reach &nbsp; " + dot(colors[4]) + "Outside"
       : layer === "Population"
         ? "Resident concentration"
-        : dot("#68d5ff") +
+        : layer==="Districts" ? "District boundaries" : dot("#504339") +
           "Demand point &nbsp; " +
           dot(colors[3]) +
           "Route plan");
@@ -254,10 +258,10 @@ function hubView(d) {
     stats({
       "Within reach": d.coverage + "%",
       "Weighted travel": d.travel_minutes + " min",
-      "Daily margin": "€" + num(d.margin_eur),
+      "Daily margin": (d.margin_eur<0?"−€":"€") + num(Math.abs(d.margin_eur)),
       "Break-even / order": "€" + num(d.break_even_eur),
     }) +
-    `<div class="split"><div class="card">${mapCard("Service allocation")}</div><div class="card pad"><h3>${d.hubs.map((h) => esc(h.name)).join(" + ")}</h3><p>${num(d.population)} residents represented · ${num(d.orders)} modeled daily orders</p>${d.hubs.map((h, i) => `<button class="event" onclick="showPlace(networkData.hubs[${i}])">${i + 1}. ${esc(h.name)} · ${num(h.orders)} orders</button>`).join("")}<p>Road distance averages ${d.distance_km} km against ${d.direct_km} km direct. The comparison heuristic takes ${d.heuristic_minutes} minutes.</p><div class="note">Break-even requires €${d.break_even_eur} per order before network cost. At 20% lower demand, daily contribution reaches €${d.low_margin_eur}. ${d.low_margin_eur > 0 ? "Check lease terms before a pilot." : "Review fixed cost before committing."}</div></div></div>` +
+    `<div class="split"><div class="card">${mapCard("Service allocation")}</div><div class="card pad"><h3>${d.hubs.map((h) => esc(h.name)).join(" + ")}</h3><p>${num(d.population)} residents represented · ${num(d.orders)} modeled daily orders</p>${d.hubs.map((h, i) => `<button class="event" onclick="showPlace(networkData.hubs[${i}])">${i + 1}. ${esc(h.name)} · ${num(h.orders)} orders</button>`).join("")}<p>Road distance averages ${d.distance_km} km against ${d.direct_km} km direct. The comparison heuristic takes ${d.heuristic_minutes} minutes.</p><div class="note">Break-even requires €${d.break_even_eur} per order before network cost. At 20% lower demand, daily contribution reaches ${d.low_margin_eur<0?"−€":"€"}${num(Math.abs(d.low_margin_eur))}. ${d.low_margin_eur > 0 ? "Check lease terms before a pilot." : "Review fixed cost before committing."}</div></div></div>` +
     head("Dispatch points · modeled catchments") +
     table(d.stops)
   );

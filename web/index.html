@@ -17,16 +17,29 @@
     <link rel="stylesheet" href="/studio.css">
     <script defer src="/lenis.min.js"></script>
     <script defer src="/studio.js"></script>
-  </head>
+  <script>
+const params=new URLSearchParams(location.search);
+let edition=params.get("tone")==="night"?"night":"bahn";
+let lightMode=edition!=="night";
+document.documentElement.dataset.mode=lightMode?"light":"dark";
+document.documentElement.dataset.tone=edition;
+</script>
+<link rel="stylesheet" href="/palette.css"><link rel="stylesheet" href="/editions.css"><link rel="stylesheet" href="/linie.css"><script defer src="/linie.js"></script></head>
   <body>
     <header>
-      <button id="menu" aria-label="Toggle navigation">
+      <button id="menu" aria-controls="nav" aria-label="Toggle navigation">
         <i data-lucide="menu"></i></button
-      ><strong><a href="#start"><img src="/knoten.svg" alt="" />Knoten</a></strong
+      ><strong><a href="#start"><svg class="switchmark" width="30" height="30" viewBox="0 0 36 36" aria-hidden="true"><path d="M3 6H11L23 24H32M3 30H11L23 12H32" fill="none" stroke="currentColor" stroke-width="4"/><circle cx="19" cy="18" r="4" fill="currentColor"/></svg>Knoten</a></strong
       ><span class="tagline">Last-mile intelligence</span>
       <div class="grow"></div>
-<div class="studio-links"><a href="#dispatch">Dispatch</a><a href="#hub">Network planning</a><a href="#forecast">Forecasts</a><a href="#research">Research</a></div>
-      <button id="tour"><i data-lucide="compass"></i>Guided demo</button
+<div class="stops" role="group" aria-label="Story navigation">
+  <button data-stop="0">Berlin</button><i></i>
+  <button data-stop="1">Replay</button><i></i>
+  <button data-stop="2">Costs</button><i></i>
+  <button data-stop="3">Cases</button>
+</div>
+<button id="edition" aria-label="Switch theme"></button>
+<button id="tour" aria-label="Guided demo"><i data-lucide="compass"></i>Guided demo</button
       ><select id="city" aria-label="Market">
         <option>Berlin</option>
         <option>Hamburg</option>

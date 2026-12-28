@@ -32,7 +32,7 @@ const num = (n) =>
   typeof n == "number"
     ? n.toLocaleString("en-GB", { maximumFractionDigits: 2 })
     : esc(n);
-const colors = ["#62acff", "#cefa69", "#ffb561", "#bd9cff", "#ff7988"];
+const colors = ["var(--series)", "var(--accent)", "var(--amber)", "var(--extra)", "var(--warn)"];
 const dot = (c) => `<span class="dot" style="--c:${c}"></span>`;
 const head = (name, action = "") =>
   `<div class="cardhead"><h2>${esc(name)}</h2><div class="grow"></div>${action}</div>`;
@@ -104,6 +104,16 @@ const navLink = key => `<a href="#${key}" aria-label="${pages[key][0]}" title="$
 nav.innerHTML = navLink("start") + groups.map(([label, keys]) =>
   `<div class="section-label">${label}</div>${keys.map(navLink).join("")}`
 ).join("");
+const desktopNav = matchMedia("(min-width:1081px)");
+function syncMenu() {
+  const expanded = desktopNav.matches && !document.body.classList.contains("landing")
+    ? !document.body.classList.contains("compact") : nav.classList.contains("open");
+  $("menu").setAttribute("aria-expanded", String(expanded));
+}
+const menuState = new MutationObserver(syncMenu);
+for (const el of [nav, document.body]) menuState.observe(el, {attributes:true, attributeFilter:["class"]});
+desktopNav.addEventListener("change", syncMenu);
+syncMenu();
 $("menu").onclick = () => {
   if (page === "start" || innerWidth <= 1080) nav.classList.toggle("open");
   else document.body.classList.toggle("compact");
@@ -245,7 +255,7 @@ function chart(rows, bands = false) {
   });
   const values = rows.map(r => [r.label, r.value, r.actual, r.low, r.high]);
   return `<div class="plot" data-values="${esc(JSON.stringify(values))}">
-    ${html}</svg>
+    ${html}<line class="cross" y1="24" y2="175" stroke="var(--muted)" stroke-dasharray="3 4" visibility="hidden"/></svg>
     <input class="probe" type="range" min="0" max="${rows.length - 1}" value="0" aria-label="Inspect chart by period">
     <output hidden></output>
   </div>`;

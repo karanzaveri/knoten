@@ -685,8 +685,8 @@ header strong img {
   --guide: #11272f;
   --guide-line: #245357;
 }
-@media (prefers-color-scheme: light) {
-  :root {
+html[data-mode=light] {
+  & {
     color-scheme: light;
     --base: #f5f2ea;
     --panel: #fffdf7;

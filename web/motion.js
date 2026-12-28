@@ -30,6 +30,7 @@ function mountStory() {
   updateScores();
   story = gsap.matchMedia();
   setupStudio(story);
+  trackStops(story);
   story.add("(min-aspect-ratio: 3/2)", () => {
     const title = document.querySelector(".type");
     const pitch = document.querySelector(".pitch");
@@ -48,10 +49,8 @@ function mountStory() {
     };
   });
   story.add("(prefers-reduced-motion: no-preference) and (min-height: 641px)", () => {
-    const title = document.querySelector(".type");
-    title.innerHTML = [...title.textContent].map(c => `<span>${c === " " ? "&nbsp;" : c}</span>`).join("");
-    gsap.from(".type span", {yPercent:110, duration:.88, stagger:.045, ease:"power4.out"});
-    gsap.from(".pitch > *", {opacity:0, y:22, duration:.7, delay:.46});
+    gsap.from(".type span", {yPercent:110, duration:.72, stagger:.04, ease:"power4.out"});
+    gsap.from(".pitch > *", {opacity:0, y:14, duration:.5, delay:.36});
     const reveal = document.querySelector(".street-scene");
     const cover = document.querySelector(".photograph");
     const sequence = gsap.timeline({
@@ -67,8 +66,8 @@ function mountStory() {
     sequence.to(".type", {xPercent:-8, duration:1},0)
       .to(".pitch,.signature",{y:12,opacity:0,duration:.4},0)
       .fromTo(reveal,{clipPath:"inset(0 0 0 100%)"},{clipPath:"inset(0 0 0 0%)",duration:.85,ease:"power2.inOut"},.11)
-      .from(".decision > *",{y:20,opacity:0,stagger:.045,duration:.38},.67);
-    return () => { reveal.inert = cover.inert = false; title.textContent="LAST MILE"; };
+      .from(".decision > *",{y:20,opacity:0,stagger:.04,duration:.35},.67);
+    return () => { reveal.inert = cover.inert = false; };
   });
 }
 
@@ -83,6 +82,8 @@ function probeChart(input) {
   output.textContent = parts.join("  ·  ");
   input.setAttribute("aria-valuetext", output.textContent);
   output.hidden = false;
+  const line=plot.querySelector(".cross"), x=plot.querySelectorAll("circle")[input.valueAsNumber].getAttribute("cx");
+  line.setAttribute("x1",x);line.setAttribute("x2",x);line.setAttribute("visibility","visible");
   plot.querySelectorAll("circle").forEach((point,index) => {
     point.classList.toggle("inspected", index === input.valueAsNumber);
   });
@@ -99,5 +100,6 @@ for (const type of ["input","focusin"]) W.addEventListener(type, e => {
 for (const type of ["pointerout","focusout"]) W.addEventListener(type, e => {
   if (!e.target.matches(".probe")) return;
   e.target.nextElementSibling.hidden = true;
+  e.target.parentElement.querySelector(".cross").setAttribute("visibility","hidden");
   e.target.parentElement.querySelector(".inspected")?.classList.remove("inspected");
 });
