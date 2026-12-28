@@ -39,7 +39,7 @@ def ask(question):
                 ms=round((time.perf_counter()-start)*1000,2),cost_eur=0)
 
 @lru_cache(maxsize=8)
-def history(city, selected, reference):
+def history(city=None, selected=CURRENT_DATE, reference=REFERENCE_DATE):
     return stream(load(FOLDER, selected, reference, city))
 
 @lru_cache(maxsize=32)
