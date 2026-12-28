@@ -188,15 +188,18 @@ html[data-tone=bahn] .event small.event-name{color:color-mix(in srgb,var(--event
 .replay-dates :is(select,input){max-width:100%;margin:0;min-height:36px}
 .replay-dates input{background:var(--control);color:var(--text);border:1px solid var(--control-line);border-radius:7px;padding:4px 8px}
 .policy-select{display:inline-flex;align-items:center;gap:8px}
+html[data-tone] body :where(#workspace) select:enabled:not(:where(.policy-select select,.replay-dates select)),
 :is(.policy-select,.replay-dates,.tour-duration) select:enabled{
  appearance:none;padding-inline:12px 34px;
  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 6 8 10.5 12.5 6' fill='none' stroke='%23525957' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
  background-repeat:no-repeat;background-size:16px;background-position:right 10px center
 }
+html[data-tone=night] body :where(#workspace) select:enabled:not(:where(.policy-select select,.replay-dates select)),
 html[data-tone=night] :is(.policy-select,.replay-dates,.tour-duration) select:enabled{
  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 6 8 10.5 12.5 6' fill='none' stroke='%23c9c6bb' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
 }
 @media(forced-colors:active){
+ html[data-tone] body :where(#workspace) select:enabled:not(:where(.policy-select select,.replay-dates select)),
  html[data-tone] :is(.policy-select,.replay-dates,.tour-duration) select:enabled{appearance:auto;background-image:none;padding-inline:10px}
 }
 .tour-duration{display:grid;gap:4px;width:max-content;max-width:100%;font-size:12px;color:var(--muted)}

@@ -113,8 +113,13 @@ body:not(.landing) .plot circle.inspected{r:5px;stroke:var(--text);stroke-width:
 @media(max-width:700px){
  body[data-view=hub] #workspace>.bar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 18px}
  body[data-view=hub] .bar label{justify-content:space-between;font-size:12px}
- body[data-view=hub] .bar select{padding-inline:6px;max-width:95px}
+ body[data-view=hub] .bar label:has(select){flex-wrap:wrap;justify-content:flex-start;gap:4px}
+ body[data-view=hub] .bar select{min-width:0;max-width:100%;margin-inline:0}
+ body[data-view=hub] .bar select:disabled{padding-inline:6px}
  body[data-view=hub] .bar label:has(input){justify-content:start}
+}
+@media(max-width:420px){
+ body[data-view=hub] .bar #goal{width:100%}
 }
 html[data-mode=light]{
  body:not(.landing) .cardhead .dot:nth-of-type(1){background:var(--plot)}
