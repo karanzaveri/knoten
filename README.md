@@ -14,15 +14,17 @@ I used public Berlin streets, population records and weather data. I generated t
 
 ## During the shift · Where should the manager look first?
 
-One in three orders is late or cancelled. Your team wants to bring in extra riders. **Where does the waiting start?**
+Nearly one in three evening orders is late or cancelled. Your team wants to bring in extra riders. **Where does the waiting start?**
 
-Knoten tracks when each order was placed, prepared, assigned to a rider and delivered or cancelled. The manager can rewind the evening and compare each area with the previous Monday. The replay counts repeated updates once and shows delayed updates only when they would have reached the team.
+Knoten tracks when each order was placed, prepared, assigned to a rider and delivered or cancelled. The manager can rewind the evening and compare each area with the same hours on the previous Monday, one week earlier. The replay counts repeated updates once and shows delayed updates only when they would have reached the team.
 
 [![Operations overview with a Berlin map, recent orders and delivery status](docs/home.png)](https://karanzaveri.github.io/knoten/?tone=night#home)
 
-By 22:00 UTC, **34% of orders with a known outcome were late or cancelled** across the five cities. Berlin Core accounted for about 720 more failures than expected at the previous Monday’s rate.
+The replay covers orders placed between **5 PM and 9 PM Berlin time on Monday, 30 November 2026**. At 11 PM, **34% of those with a known outcome were late or cancelled** across the five cities. The comparison uses the same hours on Monday, 23 November.
 
-I had deliberately delayed rider assignments in Berlin Core to see if the review would find the right area. It did. On a real shift, the manager would still need to confirm the cause.
+The central Berlin service zone accounted for about 720 more late or cancelled orders than expected at the previous week’s rate. Knoten calls this zone “Berlin Core.” It represents central-city demand in the model and does not correspond to the Mitte district alone.
+
+I had deliberately delayed rider assignments in the central Berlin service zone to see if the review would find the right area. It did. On a real shift, the manager would still need to confirm the cause.
 
 > **Manager’s next move**
 >
@@ -69,7 +71,7 @@ A spare rider at lunchtime does little for a queue that builds at dinner. I fore
 
 **Plan for demand.** In Berlin, copying last week’s orders for the same hour missed demand by about 12 orders per area per hour on average. Knoten’s forecast cut that to about 9. A planner can use the expected volume for the schedule and the high end of the range to decide when to arrange backup.
 
-**Test the schedule.** With 10% more demand and 10% more staffing budget in Berlin Core, scheduling 210 four-hour rider shifts instead of 191 lifted on-time delivery from 58% to 85%. Across 200 possible days, the plan improved earnings on average. In roughly one in ten scenarios, it left the team over €1,100 worse off.
+**Test the schedule.** With 10% more demand and 10% more staffing budget in the central Berlin service zone, scheduling 210 four-hour rider shifts instead of 191 lifted on-time delivery from 58% to 85%. Across 200 possible days, the plan improved earnings on average. In roughly one in ten scenarios, it left the team over €1,100 worse off.
 
 **I’d test extra cover during the busiest hours with a spending limit.** This exercise covers a whole area for a day, separate from the 24-rider dispatch test.
 
