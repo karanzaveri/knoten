@@ -1,9 +1,9 @@
 html[data-tone] body{
  --settle:cubic-bezier(.22,1,.36,1);--guide:var(--panel);--guide-line:var(--line);
  --table-head:var(--panel);--table-ink:var(--muted);--stripe:color-mix(in srgb,var(--panel),var(--text) 3%);
- --table-hover:color-mix(in srgb,var(--panel),var(--cta) 14%);--note:var(--panel);--amber:#a05d04;--map-hub:#a46901
+ --table-hover:color-mix(in srgb,var(--panel),var(--cta) 14%);--note:var(--panel);--amber:#c47700
 }
-html[data-tone=night] body{--amber:#ffd370;--extra:#cda5d9}
+html[data-tone=night] body{--amber:#ffda69}
 html[data-tone] body header{background:#191a18;color:#faf8f1;border:0;gap:12px}
 html[data-tone] .landing header{background:#0b0e10;padding-inline:4vw}
 html[data-tone] header strong .switchmark{color:var(--cta);display:block;transition:transform .25s var(--settle)}
@@ -125,8 +125,21 @@ html[data-mode][data-tone] body .stat b.loss{color:var(--warn)}
 html[data-mode][data-tone] body.landing header{background:#0b0e10}
 html[data-mode][data-tone] body header #tour{border:1px solid #595a55;color:#faf8f3;background:transparent}
 html[data-mode][data-tone] body header #tour:hover{background:#31312e}
-html[data-mode][data-tone] body .pitch :is(button,a){vertical-align:middle}
-html[data-mode][data-tone] body{--note:var(--panel);--plot:var(--accent);--badge:var(--selected)}
+.pitch-actions{display:flex;align-items:stretch;gap:clamp(16px,2vw,32px)}
+html[data-tone] .landing .pitch-actions :is(button,a){
+ display:flex;align-items:center;justify-content:center;line-height:1.25;
+ min-height:44px;margin:0;white-space:nowrap;transform:none
+}
+@media(max-width:480px){
+ .pitch-actions{gap:14px}
+ html[data-tone] .landing .pitch-actions :is(button,a){gap:6px}
+}
+@media(max-width:360px){
+ .pitch-actions{gap:12px}
+ html[data-tone] .landing .pitch-actions :is(button,a){font-size:13px}
+ html[data-tone] .landing .pitch-actions button{padding-inline:10px}
+}
+html[data-mode][data-tone] body{--note:var(--panel);--plot:var(--success);--badge:var(--selected)}
 html[data-tone] body select:disabled{opacity:1;color:var(--muted);appearance:none;padding-inline:6px;border-color:transparent;background:none}
 .source-map{position:absolute;bottom:1px;right:15px;background:#fffef3cf;color:#34342b;font:10px/13px Inter;padding:0 6px}
 html[data-mode][data-tone] .landing .source-map{color:#34342b}
@@ -159,3 +172,18 @@ html[data-mode][data-tone] body #matches a:focus-visible{outline-offset:-3px}
 .photograph .type span:nth-child(3){margin-inline-end:.009em}
 .photograph .type span:nth-child(5){margin-inline:-.025em}
 @media(max-aspect-ratio:4/5){.photograph .type{font-size:12.45cqw}}
+
+.event small.event-name{font-weight:600;color:var(--event-color)}
+html[data-tone=bahn] .event small.event-name{color:color-mix(in srgb,var(--event-color) 76%,black)}
+.status-card{display:flex;flex-direction:column}
+.status-card>.row{flex:1;align-items:center;justify-content:center}
+.ring{flex:none}
+.status-item:nth-child(2) .dot{box-shadow:inset 0 0 0 1px #684b122b}
+.status-item{min-height:25px;font-variant-numeric:tabular-nums}
+.status-item .dot,.key .dot,.legend .dot,.cardhead .dot{width:10px;height:10px;flex:none}
+.key .dot:nth-of-type(4),.legend .dot:first-child{border-radius:2px;box-shadow:0 0 0 1px #34332b}
+@media(max-width:380px){
+ .ring{width:88px;height:88px}
+ .ring div{width:64px;height:64px}
+ .status-item{font-size:12px;gap:4px}
+}

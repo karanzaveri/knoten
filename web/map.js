@@ -113,7 +113,7 @@ function draw() {
   }
   ctx.lineJoin = "round";
   ctx.lineCap = "round";
-  const colors=["#9c4016","#00664e","#ffc621","#693f80","#bd2741"];
+  const colors=["#554966","#007653","#ffce00","#9c5716","#bf3723"];
   baseMap(ctx,project,w,h);
   if(layer==="Districts")Object.values(geo.districts).forEach((g,i)=>{
     ctx.beginPath();

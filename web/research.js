@@ -69,7 +69,7 @@ function runAnimation(){
   for(let hub of staticMap.hubs){
    let [x,y]=project([hub.lon,hub.lat])
    bg.fillStyle='#25271f';bg.fillRect(x-5,y-5,10,10)
-   bg.fillStyle='#ffd148';bg.fillRect(x-3,y-3,6,6)
+   bg.fillStyle=palette.hub;bg.fillRect(x-3,y-3,6,6)
    const size=bg.measureText(hub.name).width
    if(x+size+10>w)x-=size+17
    if(occupied.some(([a,b,c])=>Math.abs(y-b)<17&&x<a+c&&x+size>a))continue
@@ -138,8 +138,10 @@ async function researchView(key){
     <div class="poster"><div class="type" aria-hidden="true"><span>L</span><span>A</span><span>S</span><span>T</span><span> </span><span>M</span><span>I</span><span>L</span><span>E</span></div><div class="cutout"></div></div>
     <div class="pitch">
       <h1>What does a faster<br>delivery cost?</h1>
-      <button onclick="enterReplay()">Follow the shift ${icon('arrow-down')}</button>
-      <a href="#home">Control tower ${icon("arrow-up-right")}</a>
+      <div class="pitch-actions">
+        <button onclick="enterReplay()">Follow the shift ${icon('arrow-down')}</button>
+        <a href="#home">Control tower ${icon("arrow-up-right")}</a>
+      </div>
     </div>
     <div class="signature"><i></i> Berlin &nbsp; / &nbsp; 52°31′ N &nbsp; 13°24′ E</div>
   </div>
@@ -196,5 +198,5 @@ async function investigateText(q){showEvidence(await get('/api/investigate?q='+e
 function showEvidence(r){
  if(!r||r.abstain){$('findings').textContent="Choose one of the six supported questions above.";return}
  let {label,value}=r.chart,max=Math.max(1,...r.rows.map(x=>Math.abs(x[value])))
- $('findings').innerHTML=`<div class="note"><b>${esc(r.kind)}</b><br>${esc(r.answer)}</div><div class="grid"><div class="card pad"><h3>${esc(value === "eur" ? "Cost by category (€)" : value.replaceAll("_"," "))}</h3>${r.rows.map(x=>`<div>${esc(x[label])} · ${num(x[value])}</div><div class="track"><div style="width:${100*Math.abs(x[value])/max}%;--c:#51dfcb"></div></div>`).join('')}</div><div class="card pad"><h3>Evidence trail</h3><ol>${r.steps.map(s=>'<li>'+esc(s)+'</li>').join('')}</ol><p>${esc(r.evidence)}</p><a href="${r.link}">Inspect model →</a><details><summary>Executed calculation</summary><code>${esc(r.sql||r.evidence)}</code></details></div></div>${table(r.rows)}<br>`
+ $('findings').innerHTML=`<div class="note"><b>${esc(r.kind)}</b><br>${esc(r.answer)}</div><div class="grid"><div class="card pad"><h3>${esc(value === "eur" ? "Cost by category (€)" : value.replaceAll("_"," "))}</h3>${r.rows.map(x=>`<div>${esc(x[label])} · ${num(x[value])}</div><div class="track"><div style="width:${100*Math.abs(x[value])/max}%;--c:var(--success)"></div></div>`).join('')}</div><div class="card pad"><h3>Evidence trail</h3><ol>${r.steps.map(s=>'<li>'+esc(s)+'</li>').join('')}</ol><p>${esc(r.evidence)}</p><a href="${r.link}">Inspect model →</a><details><summary>Executed calculation</summary><code>${esc(r.sql||r.evidence)}</code></details></div></div>${table(r.rows)}<br>`
 }

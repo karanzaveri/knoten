@@ -32,7 +32,7 @@ const num = (n) =>
   typeof n == "number"
     ? n.toLocaleString("en-GB", { maximumFractionDigits: 2 })
     : esc(n);
-const colors = ["var(--series)", "var(--accent)", "var(--amber)", "var(--extra)", "var(--warn)"];
+const colors = ["var(--series)", "var(--success)", "var(--amber)", "var(--extra)", "var(--warn)"];
 const dot = (c) => `<span class="dot" style="--c:${c}"></span>`;
 const head = (name, action = "") =>
   `<div class="cardhead"><h2>${esc(name)}</h2><div class="grow"></div>${action}</div>`;
@@ -270,7 +270,7 @@ function eventRows(items) {
         Prepared: ["package-check", 2],
         Placed: ["shopping-bag", 3],
       }[r.event];
-      return `<button class="event" onclick="dialog('<h3>Order #${r.id}</h3><p>${r.event} · zone ${r.zone} · ${r.lag} min receipt delay</p>')"><div class="ico" style="--c:${colors[c]}">${icon(sym)}</div><div>Order #${r.id}<small style="color:${colors[c]}">${r.event}</small></div><div class="grow"></div><small>${clock(r.received)}</small></button>`;
+      return `<button class="event" onclick="dialog('<h3>Order #${r.id}</h3><p>${r.event} · zone ${r.zone} · ${r.lag} min receipt delay</p>')"><div class="ico" style="--c:${colors[c]}">${icon(sym)}</div><div>Order #${r.id}<small class="event-name" style="--event-color:${colors[c]}">${r.event}</small></div><div class="grow"></div><small>${clock(r.received)}</small></button>`;
     })
     .join("");
 }
@@ -322,9 +322,20 @@ function overview(d) {
       "</div></div><p>Approximate 95% ranges in percentage points. Breakdowns overlap. Check the reference group before attributing a cause.</p>"
     );
   }
-  let [ok, late, cancel, open] = d.status,
-    den = Math.max(1, total + open);
-  let ring = `<div class="ring" style="background:conic-gradient(${colors[1]} 0 ${(ok * 100) / den}%,${colors[2]} 0 ${((ok + late) * 100) / den}%,${colors[4]} 0 ${(total * 100) / den}%,${colors[0]} 0)"><div><b>${num(den)}</b><small>Orders</small></div></div>`;
+  const statuses = [
+    ["On time", colors[1]], ["Late", "var(--late)"],
+    ["Cancelled", colors[4]], ["Active", colors[0]],
+  ];
+  const orders = d.status.reduce((sum, count) => sum + count, 0);
+  let angle = 0;
+  const segments = d.status.flatMap((count, i) => {
+    if (!count) return [];
+    const start = angle;
+    angle += 360 * count / orders;
+    return [`${statuses[i][1]} ${start}deg ${angle}deg`];
+  });
+  const fill = orders ? `conic-gradient(${segments.join(",")})` : "var(--line)";
+  const ring = `<div class="ring" style="background:${fill}"><div><b>${num(orders)}</b><small>Orders</small></div></div>`;
   return (
     top +
     stats(
@@ -343,13 +354,13 @@ function overview(d) {
     ) +
     `<div class="split"><div class="card">${city === "Berlin" ? mapCard("Delivery network") : head(city + " · orders by hour") + chart(d.trend.map(([label, value, actual]) => ({ label, value, actual })))}</div><div class="card">${head("Recent activity", '<button class="flat" onclick="allEvents()">View all →</button>')}<div class="activity">${eventRows(d.activity.slice(0, 10))}</div></div></div>
 <div class="bottom"><div class="card">${head("Closed orders by placement hour", dot(colors[1]) + "Today " + dot(colors[0]) + "Last Monday")}<div class="pad">${chart(d.trend.map(([h, value, actual]) => ({ label: h + ":00", value, actual })))}</div></div>
-<div class="card">${head("Delivery status")}<div class="row pad">${ring}<div class="grow">${["On time", "Late", "Cancelled", "Active"].map((l, i) => `<div class="row">${dot(colors[[1, 2, 4, 0][i]])}${l}<div class="grow"></div>${num(d.status[i])}</div>`).join("")}</div></div></div>
+<div class="card status-card">${head("Delivery status")}<div class="row pad">${ring}<div class="grow">${statuses.map(([l, color], i) => `<div class="row status-item">${dot(color)}${l}<div class="grow"></div>${num(d.status[i])}</div>`).join("")}</div></div></div>
 <div class="card">${head("Exception context", '<a href="#incident">Inspect →</a>')}<div class="pad">${Object.entries(
       d.causes,
     )
       .map(
         ([k, v], i) =>
-          `<div class="row">${k}<div class="grow"></div>${v}</div><div class="track"><div style="width:${(100 * v) / failed}%;--c:${colors[i + 2]}"></div></div>`,
+          `<div class="row">${k}<div class="grow"></div>${v}</div><div class="track"><div style="width:${(100 * v) / Math.max(1, failed)}%;--c:${colors[(i + 2) % colors.length]}"></div></div>`,
       )
       .join(
         "",

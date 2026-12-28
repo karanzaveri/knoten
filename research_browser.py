@@ -38,6 +38,16 @@ with sync_playwright() as pw:
     for route,selector in [("research","text=5,819"),("hub","#goal"),("assistant","#prompt"),("market","text=49.93%"),("forecast","#workspace select"),("home","#canvas")]:
         page.evaluate("r=>location.hash=r",route)
         page.wait_for_selector(selector,timeout=14000)
+        if route=="home":
+            page.wait_for_selector(".ring")
+            for _ in range(2):
+                assert page.evaluate("""() => {
+                    const ring = getComputedStyle(document.querySelector(".ring")).backgroundImage
+                    const dots = [...document.querySelectorAll(".status-item .dot")]
+                        .map(dot => getComputedStyle(dot).backgroundColor)
+                    return new Set(dots).size === 4 && dots.every(color => ring.includes(color))
+                }""")
+                page.click("#edition")
         if route=="assistant":
             page.fill("#prompt","Should we expand the voucher?")
             page.click("text=Investigate")
