@@ -17,7 +17,14 @@ Batching produced the smallest average loss. Switching to cost-optimized dispatc
   </picture>
 </a>
 
-| Dispatch rule | Delivered out of 140¹ | On time² | Shift contribution |
+[![Five dispatch rules ranked by shift contribution. Batching has the smallest loss, cost-optimized dispatch leads on punctuality and SLA-aware completes the most orders.](docs/scorecard.svg)](https://karanzaveri.github.io/knoten/#dispatch)
+
+> **I’d pilot batching first.** It recovered €369.43 per shift versus nearest dispatch. I’d only switch to cost-optimized matching if it could also hold completed deliveries steady. The current trade costs 3.63 completed orders per shift.
+
+<details>
+<summary>Exact figures, definitions and evidence</summary>
+
+| Dispatch rule | Delivered / 140 | On time | Shift contribution |
 |:---|---:|---:|---:|
 | Nearest available | 89.87 | 25.69% | −€917.64 |
 | Earliest feasible | 102.27 | 57.38% | −€586.68 |
@@ -25,14 +32,9 @@ Batching produced the smallest average loss. Switching to cost-optimized dispatc
 | Cost-optimized | 102.10 | **62.76%** | −€557.45 |
 | SLA-aware | **106.03** | 37.76% | −€682.04 |
 
-¹ Mean completed orders per modelled shift.　² Share of **all placed orders** delivered on time.
-
-**My call** — Test batching first. Require the next policy to preserve completed orders as well as improve punctuality. Batching recovered €369.43 per shift versus nearest dispatch, but every rule still lost money. I’d investigate the service area and order economics before adding riders.
+Delivered is the mean number of completed orders per shift. The on-time rate uses all 140 placed orders as the denominator, including cancellations.
 
 [Paired 95% interval and assumptions](dispatch/README.md) · [Simulation code](dispatch/sim.py) · [Results and trip paths](dispatch/results.json)
-
-<details>
-<summary>See the shift economics in Knoten</summary>
 
 [![Contribution and punctuality comparison](docs/shift-comparison.jpg)](https://karanzaveri.github.io/knoten/)
 

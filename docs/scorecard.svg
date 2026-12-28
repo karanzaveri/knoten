@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="624" viewBox="0 0 1100 624" role="img" aria-labelledby="title description">
+<title id="title">Five dispatch rules, ranked by shift contribution</title>
+<desc id="description">Batched has the smallest loss. Cost-optimized has the best on-time rate. SLA-aware completes the most orders. The full data table follows.</desc>
+<style>
+text{font-family:Arial,sans-serif;fill:#fffaf0;font-variant-numeric:tabular-nums}
+.label{fill:#bbbfb8;font-size:19px}
+.best{fill:#ffce00;font-weight:bold}
+.track{fill:#40423e}
+.bar{animation:grow .85s cubic-bezier(.22,1,.36,1) backwards;transform-box:fill-box;transform-origin:left}
+.loss{transform-origin:right}
+@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@media(prefers-reduced-motion:reduce){.bar{animation:none}}
+</style>
+<rect width="1100" height="624" fill="#191b19"/>
+<path d="M32 36h12l16 24h13M32 60h12l16-24h13" stroke="#ffce00" stroke-width="5" fill="none"/>
+<text x="92" y="61" font-size="38" font-weight="bold" letter-spacing="-1">Dispatch results</text>
+<text x="1066" y="56" text-anchor="end" class="label">Berlin  /  30 matched shifts per rule</text>
+<path d="M32 91H1068" stroke="#50514c"/>
+<text x="32" y="133" font-size="24" font-weight="bold">Dispatch rule</text>
+<text x="32" y="160" class="label">Ranked by contribution</text>
+<text x="300" y="133" font-size="24" font-weight="bold">Delivered</text><text x="300" y="160" class="label">out of 140</text>
+<text x="565" y="133" font-size="24" font-weight="bold">On time</text><text x="565" y="160" class="label">of all orders</text>
+<text x="830" y="133" font-size="24" font-weight="bold">Contribution</text><text x="830" y="160" class="label">per shift</text>
+<path d="M32 182H1068" stroke="#373a36"/><text x="32" y="225" font-size="25">Batched</text>
+<text x="300" y="216" font-size="26" class="value">105.73</text><rect class="track" x="300" y="229" width="228" height="8" rx="4"/><rect class="bar " style="animation-delay:0ms" x="300.00" y="229" width="172.19" height="8" rx="4" fill="#83dabb"/>
+<text x="565" y="216" font-size="26" class="value">58.64%</text><rect class="track" x="565" y="229" width="228" height="8" rx="4"/><rect class="bar " style="animation-delay:0ms" x="565.00" y="229" width="133.70" height="8" rx="4" fill="#83dabb"/>
+<text x="830" y="216" font-size="26" class="best">−€548.22</text><rect class="track" x="830" y="229" width="228" height="8" rx="4"/><rect class="bar loss" style="animation-delay:0ms" x="933.01" y="229" width="124.99" height="8" rx="4" fill="#ffce00"/>
+<path d="M32 258H1068" stroke="#373a36"/><text x="32" y="301" font-size="25">Cost-optimized</text>
+<text x="300" y="292" font-size="26" class="value">102.10</text><rect class="track" x="300" y="305" width="228" height="8" rx="4"/><rect class="bar " style="animation-delay:75ms" x="300.00" y="305" width="166.28" height="8" rx="4" fill="#83dabb"/>
+<text x="565" y="292" font-size="26" class="best">62.76%</text><rect class="track" x="565" y="305" width="228" height="8" rx="4"/><rect class="bar " style="animation-delay:75ms" x="565.00" y="305" width="143.09" height="8" rx="4" fill="#ffce00"/>
+<text x="830" y="292" font-size="26" class="value">−€557.45</text><rect class="track" x="830" y="305" width="228" height="8" rx="4"/><rect class="bar loss" style="animation-delay:75ms" x="930.90" y="305" width="127.10" height="8" rx="4" fill="#ff855e"/>
+<path d="M32 334H1068" stroke="#373a36"/><text x="32" y="377" font-size="25">Earliest feasible</text>
+<text x="300" y="368" font-size="26" class="value">102.27</text><rect class="track" x="300" y="381" width="228" height="8" rx="4"/><rect class="bar " style="animation-delay:150ms" x="300.00" y="381" width="166.55" height="8" rx="4" fill="#83dabb"/>
+<text x="565" y="368" font-size="26" class="value">57.38%</text><rect class="track" x="565" y="381" width="228" height="8" rx="4"/><rect class="bar " style="animation-delay:150ms" x="565.00" y="381" width="130.83" height="8" rx="4" fill="#83dabb"/>
+<text x="830" y="368" font-size="26" class="value">−€586.68</text><rect class="track" x="830" y="381" width="228" height="8" rx="4"/><rect class="bar loss" style="animation-delay:150ms" x="924.24" y="381" width="133.76" height="8" rx="4" fill="#ff855e"/>
+<path d="M32 410H1068" stroke="#373a36"/><text x="32" y="453" font-size="25">SLA-aware</text>
+<text x="300" y="444" font-size="26" class="best">106.03</text><rect class="track" x="300" y="457" width="228" height="8" rx="4"/><rect class="bar " style="animation-delay:225ms" x="300.00" y="457" width="172.68" height="8" rx="4" fill="#ffce00"/>
+<text x="565" y="444" font-size="26" class="value">37.76%</text><rect class="track" x="565" y="457" width="228" height="8" rx="4"/><rect class="bar " style="animation-delay:225ms" x="565.00" y="457" width="86.09" height="8" rx="4" fill="#83dabb"/>
+<text x="830" y="444" font-size="26" class="value">−€682.04</text><rect class="track" x="830" y="457" width="228" height="8" rx="4"/><rect class="bar loss" style="animation-delay:225ms" x="902.49" y="457" width="155.51" height="8" rx="4" fill="#ff855e"/>
+<path d="M32 486H1068" stroke="#373a36"/><text x="32" y="529" font-size="25">Nearest available</text>
+<text x="300" y="520" font-size="26" class="value">89.87</text><rect class="track" x="300" y="533" width="228" height="8" rx="4"/><rect class="bar " style="animation-delay:300ms" x="300.00" y="533" width="146.36" height="8" rx="4" fill="#83dabb"/>
+<text x="565" y="520" font-size="26" class="value">25.69%</text><rect class="track" x="565" y="533" width="228" height="8" rx="4"/><rect class="bar " style="animation-delay:300ms" x="565.00" y="533" width="58.57" height="8" rx="4" fill="#83dabb"/>
+<text x="830" y="520" font-size="26" class="value">−€917.64</text><rect class="track" x="830" y="533" width="228" height="8" rx="4"/><rect class="bar loss" style="animation-delay:300ms" x="848.78" y="533" width="209.22" height="8" rx="4" fill="#ff855e"/>
+<path d="M32 563H1068" stroke="#50514c"/>
+<circle cx="41" cy="594" r="7" fill="#ffce00"/>
+<text x="60" y="601" font-size="20">Best in column</text>
+<text x="1068" y="601" text-anchor="end" class="label">Losses extend left from €0. Shorter is better.</text>
+</svg>
